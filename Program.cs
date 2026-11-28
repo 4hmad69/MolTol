@@ -4,6 +4,7 @@ using MolTol.Data;
 using MolTol.Interfaces;
 using MolTol.Models;
 using MolTol.Repositories;
+using MolTol.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -70,6 +71,7 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
+builder.Services.AddSignalR();
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
@@ -99,4 +101,5 @@ app.MapControllerRoute(
 
 app.MapRazorPages();
 
+app.MapHub<NotificationHub>("/notificationHub");
 app.Run();

@@ -1,6 +1,7 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
+using MolTol.Hubs;
 using MolTol.Interfaces;
 using MolTol.Models.ViewModels;
 
@@ -14,19 +15,22 @@ public class AdminController : Controller
     private readonly IAreaRepository _areaRepository;
     private readonly IPriceReportRepository _priceReportRepository;
     private readonly IShopRepository _shopRepository;
+    private readonly IHubContext<NotificationHub> _notificationHub;
 
     public AdminController(
         IProductRepository productRepository,
         ICategoryRepository categoryRepository,
         IAreaRepository areaRepository,
         IPriceReportRepository priceReportRepository,
-        IShopRepository shopRepository)
+        IShopRepository shopRepository,
+        IHubContext<NotificationHub> notificationHub)
     {
         _productRepository = productRepository;
         _categoryRepository = categoryRepository;
         _areaRepository = areaRepository;
         _priceReportRepository = priceReportRepository;
         _shopRepository = shopRepository;
+        _notificationHub = notificationHub;
     }
 
     [HttpGet]
@@ -82,6 +86,19 @@ public class AdminController : Controller
             });
         }
 
+        var report = await _priceReportRepository.GetByIdAsync(
+            reportId,
+            cancellationToken);
+
+        if (report is null)
+        {
+            return NotFound(new
+            {
+                success = false,
+                message = "Report not found."
+            });
+        }
+
         var updated = await _priceReportRepository.UpdateStatusAsync(
             reportId,
             status,
@@ -94,6 +111,16 @@ public class AdminController : Controller
                 success = false,
                 message = "Report not found or already reviewed."
             });
+        }
+
+        if (!string.IsNullOrWhiteSpace(report.UserId))
+        {
+            await _notificationHub.Clients
+                .Group($"user_{report.UserId}")
+                .SendAsync(
+                    "ReceiveNotification",
+                    $"Your price report has been {status.ToLower()}.",
+                    cancellationToken);
         }
 
         return Json(new
@@ -119,6 +146,19 @@ public class AdminController : Controller
             });
         }
 
+        var shop = await _shopRepository.GetByIdAsync(
+            shopId,
+            cancellationToken);
+
+        if (shop is null)
+        {
+            return NotFound(new
+            {
+                success = false,
+                message = "Shop not found."
+            });
+        }
+
         var updated = await _shopRepository.UpdateStatusAsync(
             shopId,
             status,
@@ -131,6 +171,16 @@ public class AdminController : Controller
                 success = false,
                 message = "Shop not found or already reviewed."
             });
+        }
+
+        if (!string.IsNullOrWhiteSpace(shop.SuggestedByUserId))
+        {
+            await _notificationHub.Clients
+                .Group($"user_{shop.SuggestedByUserId}")
+                .SendAsync(
+                    "ReceiveNotification",
+                    $"Your shop suggestion has been {status.ToLower()}.",
+                    cancellationToken);
         }
 
         return Json(new

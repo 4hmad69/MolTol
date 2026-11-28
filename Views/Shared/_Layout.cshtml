@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -24,6 +23,52 @@
     @RenderBody()
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+
+    <script>
+        (() => {
+            const notificationList = document.getElementById("notificationList");
+            const notificationBadge = document.getElementById("notificationBadge");
+            const emptyNotifications = document.getElementById("emptyNotifications");
+
+            if (!notificationList || !notificationBadge || !emptyNotifications) {
+                return;
+            }
+
+            if (typeof signalR === "undefined") {
+                console.error("SignalR client library was not loaded.");
+                return;
+            }
+
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl("/notificationHub")
+                .withAutomaticReconnect()
+                .build();
+
+            let notificationCount = 0;
+
+            connection.on("ReceiveNotification", (message) => {
+                emptyNotifications.classList.add("d-none");
+
+                const item = document.createElement("div");
+                item.className = "px-2 py-2 border-bottom";
+                item.textContent = message;
+                notificationList.prepend(item);
+
+                notificationCount += 1;
+                notificationBadge.textContent = notificationCount;
+                notificationBadge.classList.remove("d-none");
+
+                while (notificationList.children.length > 6) {
+                    notificationList.removeChild(notificationList.lastElementChild);
+                }
+            });
+
+            connection.start().catch((error) => {
+                console.error("SignalR connection failed:", error);
+            });
+        })();
+    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 
