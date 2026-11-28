@@ -32,7 +32,9 @@ public class UserController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    public async Task<IActionResult> Index(
+        [FromQuery] string? status,
+        CancellationToken cancellationToken)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -73,6 +75,26 @@ public class UserController : Controller
                     cancellationToken: cancellationToken);
             }) ?? Array.Empty<Shop>();
 
+        var reportHistory = await _priceReportRepository.GetUserReportHistoryAsync(
+            userId,
+            cancellationToken);
+
+        var selectedStatus = status is not null &&
+                             (status.Equals("Pending", StringComparison.OrdinalIgnoreCase) ||
+                              status.Equals("Approved", StringComparison.OrdinalIgnoreCase) ||
+                              status.Equals("Rejected", StringComparison.OrdinalIgnoreCase))
+            ? status
+            : "All";
+
+        var filteredReportHistory = selectedStatus == "All"
+            ? reportHistory
+            : reportHistory
+                .Where(report => string.Equals(
+                    report.Status,
+                    selectedStatus,
+                    StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
         var model = new UserDashboardViewModel
         {
             TotalReports = await _priceReportRepository.CountByUserIdAsync(
@@ -92,10 +114,8 @@ public class UserController : Controller
             Areas = areas,
             Products = products,
             Shops = shops,
-
-            ReportHistory = await _priceReportRepository.GetUserReportHistoryAsync(
-                userId,
-                cancellationToken)
+            ReportHistory = filteredReportHistory,
+            ReportStatus = selectedStatus
         };
 
         return View(model);
