@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MolTol.Data;
 using MolTol.Interfaces;
+using MolTol.Models;
 using MolTol.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,6 +25,36 @@ builder.Services
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddSingleton<SqlConnectionFactory>();
+
+builder.Services.AddScoped<IRepository<Category>>(serviceProvider =>
+    new Repository<Category>(
+        serviceProvider.GetRequiredService<SqlConnectionFactory>(),
+        "Categories",
+        "CategoryId"));
+
+builder.Services.AddScoped<IRepository<Area>>(serviceProvider =>
+    new Repository<Area>(
+        serviceProvider.GetRequiredService<SqlConnectionFactory>(),
+        "Areas",
+        "AreaId"));
+
+builder.Services.AddScoped<IRepository<Product>>(serviceProvider =>
+    new Repository<Product>(
+        serviceProvider.GetRequiredService<SqlConnectionFactory>(),
+        "Products",
+        "ProductId"));
+
+builder.Services.AddScoped<IRepository<Shop>>(serviceProvider =>
+    new Repository<Shop>(
+        serviceProvider.GetRequiredService<SqlConnectionFactory>(),
+        "Shops",
+        "ShopId"));
+
+builder.Services.AddScoped<IRepository<PriceReport>>(serviceProvider =>
+    new Repository<PriceReport>(
+        serviceProvider.GetRequiredService<SqlConnectionFactory>(),
+        "PriceReports",
+        "ReportId"));
 
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IAreaRepository, AreaRepository>();
