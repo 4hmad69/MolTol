@@ -2,9 +2,14 @@
 
 @{
     ViewData["Title"] = "Compare Local Market Prices";
+    var selectedAreaId = ViewBag.SelectedAreaId as int?;
+    var selectedCategoryId = ViewBag.SelectedCategoryId as int?;
+    var savedSearchTerm = ViewBag.SearchTerm as string ?? "";
 }
 
 @await Html.PartialAsync("_PublicNavbar")
+
+@Html.AntiForgeryToken()
 
 <section class="hero-section">
     <div class="container">
@@ -61,7 +66,14 @@
                         <option value="">All Areas</option>
                         @foreach (var area in Model.Areas)
                         {
-                            <option value="@area.AreaId">@area.Name</option>
+                            if (area.AreaId == selectedAreaId)
+                            {
+                                <option value="@area.AreaId" selected>@area.Name</option>
+                            }
+                            else
+                            {
+                                <option value="@area.AreaId">@area.Name</option>
+                            }
                         }
                     </select>
 
@@ -101,7 +113,8 @@
                 <label for="searchInput" class="form-label">Search Product</label>
                 <input type="text" id="searchInput"
                        class="form-control"
-                       placeholder="Enter product name..." />
+                       placeholder="Enter product name..."
+                       value="@savedSearchTerm" />
             </div>
 
             <div class="col-md-4">
@@ -110,7 +123,14 @@
                     <option value="">All Categories</option>
                     @foreach (var category in Model.Categories)
                     {
-                        <option value="@category.CategoryId">@category.Name</option>
+                        if (category.CategoryId == selectedCategoryId)
+                        {
+                            <option value="@category.CategoryId" selected>@category.Name</option>
+                        }
+                        else
+                        {
+                            <option value="@category.CategoryId">@category.Name</option>
+                        }
                     }
                 </select>
             </div>
@@ -121,7 +141,14 @@
                     <option value="">All Areas</option>
                     @foreach (var area in Model.Areas)
                     {
-                        <option value="@area.AreaId">@area.Name</option>
+                        if (area.AreaId == selectedAreaId)
+                        {
+                            <option value="@area.AreaId" selected>@area.Name</option>
+                        }
+                        else
+                        {
+                            <option value="@area.AreaId">@area.Name</option>
+                        }
                     }
                 </select>
             </div>
@@ -161,6 +188,8 @@
 @section Scripts {
     <script>
         const priceEndpoint = '@Url.Action("GetPriceComparisons", "Home")';
+        const saveFiltersEndpoint = '@Url.Action("SavePriceFilters", "Home")';
+        const antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
 
         const searchInput = document.getElementById("searchInput");
         const categoryFilter = document.getElementById("categoryFilter");
@@ -211,6 +240,31 @@
             });
         }
 
+        async function savePriceFilters() {
+            const parameters = new URLSearchParams();
+
+            parameters.append("areaId", priceAreaFilter.value || areaFilter.value);
+            parameters.append("categoryId", categoryFilter.value);
+            parameters.append("searchTerm", searchInput.value.trim());
+            parameters.append("__RequestVerificationToken", antiForgeryToken);
+
+            try {
+                const response = await fetch(saveFiltersEndpoint, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: parameters
+                });
+
+                if (!response.ok) {
+                    throw new Error("Unable to save price filters.");
+                }
+            } catch {
+                console.error("Unable to save price filters.");
+            }
+        }
+
         async function loadPrices() {
             showMessage("Loading prices...");
 
@@ -250,19 +304,27 @@
 
         searchInput.addEventListener("input", () => {
             clearTimeout(searchTimeout);
-            searchTimeout = setTimeout(loadPrices, 400);
+            searchTimeout = setTimeout(() => {
+                loadPrices();
+                savePriceFilters();
+            }, 400);
         });
 
-        categoryFilter.addEventListener("change", loadPrices);
+        categoryFilter.addEventListener("change", () => {
+            loadPrices();
+            savePriceFilters();
+        });
 
         priceAreaFilter.addEventListener("change", () => {
             areaFilter.value = priceAreaFilter.value;
             loadPrices();
+            savePriceFilters();
         });
 
         areaFilter.addEventListener("change", () => {
             priceAreaFilter.value = areaFilter.value;
             loadPrices();
+            savePriceFilters();
         });
 
         loadPrices();

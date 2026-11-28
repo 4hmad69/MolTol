@@ -1,4 +1,3 @@
-
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using MolTol.Interfaces;
@@ -9,6 +8,10 @@ namespace MolTol.Controllers;
 
 public class HomeController : Controller
 {
+    private const string SelectedAreaSessionKey = "SelectedAreaId";
+    private const string SelectedCategorySessionKey = "SelectedCategoryId";
+    private const string SearchTermSessionKey = "PriceSearchTerm";
+
     private readonly ILogger<HomeController> _logger;
     private readonly ICategoryRepository _categoryRepository;
     private readonly IAreaRepository _areaRepository;
@@ -37,7 +40,52 @@ public class HomeController : Controller
                 cancellationToken: cancellationToken)
         };
 
+        ViewBag.SelectedAreaId = HttpContext.Session.GetInt32(SelectedAreaSessionKey);
+        ViewBag.SelectedCategoryId = HttpContext.Session.GetInt32(SelectedCategorySessionKey);
+        ViewBag.SearchTerm = HttpContext.Session.GetString(SearchTermSessionKey) ?? "";
+
         return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult SavePriceFilters(
+        int? areaId,
+        int? categoryId,
+        string? searchTerm)
+    {
+        if (areaId.HasValue && areaId.Value > 0)
+        {
+            HttpContext.Session.SetInt32(SelectedAreaSessionKey, areaId.Value);
+        }
+        else
+        {
+            HttpContext.Session.Remove(SelectedAreaSessionKey);
+        }
+
+        if (categoryId.HasValue && categoryId.Value > 0)
+        {
+            HttpContext.Session.SetInt32(SelectedCategorySessionKey, categoryId.Value);
+        }
+        else
+        {
+            HttpContext.Session.Remove(SelectedCategorySessionKey);
+        }
+
+        searchTerm = searchTerm?.Trim();
+
+        if (!string.IsNullOrEmpty(searchTerm))
+        {
+            HttpContext.Session.SetString(
+                SearchTermSessionKey,
+                searchTerm.Length > 100 ? searchTerm[..100] : searchTerm);
+        }
+        else
+        {
+            HttpContext.Session.Remove(SearchTermSessionKey);
+        }
+
+        return Ok();
     }
 
     [HttpGet]
