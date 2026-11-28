@@ -1,7 +1,7 @@
-﻿
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using MolTol.Interfaces;
 using MolTol.Models;
 using MolTol.Models.ViewModels;
@@ -15,17 +15,20 @@ public class UserController : Controller
     private readonly IProductRepository _productRepository;
     private readonly IShopRepository _shopRepository;
     private readonly IAreaRepository _areaRepository;
+    private readonly IMemoryCache _memoryCache;
 
     public UserController(
         IPriceReportRepository priceReportRepository,
         IProductRepository productRepository,
         IShopRepository shopRepository,
-        IAreaRepository areaRepository)
+        IAreaRepository areaRepository,
+        IMemoryCache memoryCache)
     {
         _priceReportRepository = priceReportRepository;
         _productRepository = productRepository;
         _shopRepository = shopRepository;
         _areaRepository = areaRepository;
+        _memoryCache = memoryCache;
     }
 
     [HttpGet]
@@ -38,12 +41,42 @@ public class UserController : Controller
             return Challenge();
         }
 
+        var areas = await _memoryCache.GetOrCreateAsync<IReadOnlyList<Area>>(
+            "UserDashboard:Areas",
+            async entry =>
+            {
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5);
+
+                return await _areaRepository.GetAllAsync(
+                    cancellationToken: cancellationToken);
+            }) ?? Array.Empty<Area>();
+
+        var products = await _memoryCache.GetOrCreateAsync<IReadOnlyList<Product>>(
+            "UserDashboard:ActiveProducts",
+            async entry =>
+            {
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5);
+
+                return await _productRepository.GetAllAsync(
+                    activeOnly: true,
+                    cancellationToken: cancellationToken);
+            }) ?? Array.Empty<Product>();
+
+        var shops = await _memoryCache.GetOrCreateAsync<IReadOnlyList<Shop>>(
+            "UserDashboard:ApprovedShops",
+            async entry =>
+            {
+                entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5);
+
+                return await _shopRepository.GetAllAsync(
+                    status: "Approved",
+                    cancellationToken: cancellationToken);
+            }) ?? Array.Empty<Shop>();
+
         var model = new UserDashboardViewModel
         {
             TotalReports = await _priceReportRepository.CountByUserIdAsync(
                 userId,
-                cancellationToken: cancellationToken),
-            Areas = await _areaRepository.GetAllAsync(
                 cancellationToken: cancellationToken),
 
             ApprovedReports = await _priceReportRepository.CountByUserIdAsync(
@@ -56,13 +89,9 @@ public class UserController : Controller
                 "Pending",
                 cancellationToken),
 
-            Products = await _productRepository.GetAllAsync(
-                activeOnly: true,
-                cancellationToken: cancellationToken),
-
-            Shops = await _shopRepository.GetAllAsync(
-                status: "Approved",
-                cancellationToken: cancellationToken),
+            Areas = areas,
+            Products = products,
+            Shops = shops,
 
             ReportHistory = await _priceReportRepository.GetUserReportHistoryAsync(
                 userId,
@@ -84,7 +113,11 @@ public class UserController : Controller
 
         if (string.IsNullOrEmpty(userId))
         {
-            return Unauthorized(new { success = false, message = "Please log in again." });
+            return Unauthorized(new
+            {
+                success = false,
+                message = "Please log in again."
+            });
         }
 
         if (productId <= 0 || shopId <= 0 || price <= 0)
