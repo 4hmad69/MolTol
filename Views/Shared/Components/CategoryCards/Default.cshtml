@@ -1,0 +1,43 @@
+﻿@model IReadOnlyList<MolTol.Models.Category>
+
+<div class="row g-4">
+    @if (Model.Any())
+    {
+        @foreach (var category in Model)
+        {
+            var icon = category.Name.ToLowerInvariant() switch
+            {
+                "flour & grains" => "bi-basket2",
+                "cooking essentials" => "bi-droplet",
+                "dairy & eggs" => "bi-egg",
+                "fruits & vegetables" => "bi-apple",
+                "meat & poultry" => "bi-egg-fried",
+                "beverages" => "bi-cup-hot",
+                "household items" => "bi-house",
+                _ => "bi-box-seam"
+            };
+
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="custom-card text-center h-100">
+                    <div class="category-icon mx-auto">
+                        <i class="bi @icon"></i>
+                    </div>
+                    <h6 class="fw-bold">@category.Name</h6>
+                    <p class="small text-secondary mb-0">
+                        @(string.IsNullOrWhiteSpace(category.Description)
+                            ? "Explore products"
+                            : category.Description)
+                    </p>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12 text-center">
+            <p class="text-secondary">
+                No product categories are available yet.
+            </p>
+        </div>
+    }
+</div>
