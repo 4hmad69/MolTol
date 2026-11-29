@@ -1,5 +1,5 @@
 
-name: Build and deploy ASP.Net Core app to Azure Web App - moltol-web-app-2026
+name: Build and deploy MolTol to Azure
 
 on:
   push:
@@ -16,16 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up .NET
+      - name: Set up .NET 9
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '9.x'
 
-      - name: Build with dotnet
-        run: dotnet build --configuration Release
-
-      - name: Publish application
-        run: dotnet publish -c Release -o "${{env.DOTNET_ROOT}}/myapp"
+      - name: Publish self-contained application
+        run: dotnet publish MolTol.csproj -c Release -r win-x64 --self-contained true -o "${{env.DOTNET_ROOT}}/myapp"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
