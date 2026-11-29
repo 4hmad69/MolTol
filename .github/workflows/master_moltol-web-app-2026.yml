@@ -21,14 +21,17 @@ jobs:
         with:
           dotnet-version: '9.x'
 
+      - name: Restore dependencies
+        run: dotnet restore MolTol.csproj
+
       - name: Publish self-contained application
-        run: dotnet publish MolTol.csproj -c Release -r win-x64 --self-contained true -o "${{env.DOTNET_ROOT}}/myapp"
+        run: dotnet publish MolTol.csproj -c Release -r win-x64 --self-contained true -p:UseAppHost=true -o "${{ github.workspace }}/publish"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: .net-app
-          path: ${{env.DOTNET_ROOT}}/myapp
+          name: moltol-app
+          path: ${{ github.workspace }}/publish
 
   deploy:
     runs-on: windows-latest
@@ -41,7 +44,8 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
-          name: .net-app
+          name: moltol-app
+          path: ./publish
 
       - name: Login to Azure
         uses: azure/login@v2
@@ -55,4 +59,4 @@ jobs:
         with:
           app-name: 'moltol-web-app-2026'
           slot-name: 'Production'
-          package: .
+          package: ./publish
