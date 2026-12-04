@@ -38,7 +38,7 @@ public class AdminController : Controller
 
     [HttpGet]
     public async Task<IActionResult> Index(
-        CancellationToken cancellationToken)
+    CancellationToken cancellationToken)
     {
         var products = await _productRepository.GetAllAsync(
             activeOnly: false,
@@ -52,6 +52,9 @@ public class AdminController : Controller
             activeOnly: false,
             cancellationToken: cancellationToken);
 
+        var shops = await _shopRepository.GetAllAsync(
+            cancellationToken: cancellationToken);
+
         var model = new AdminDashboardViewModel
         {
             TotalProducts = products.Count,
@@ -59,6 +62,7 @@ public class AdminController : Controller
             ActiveCategories = categories.Count(c => c.IsActive),
             InactiveCategories = categories.Count(c => !c.IsActive),
             TotalAreas = areas.Count,
+            TotalShops = shops.Count,
             TotalReports = await _priceReportRepository.CountAsync(
                 cancellationToken: cancellationToken),
             PendingReports = await _priceReportRepository.CountAsync(

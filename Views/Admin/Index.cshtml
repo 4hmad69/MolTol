@@ -40,22 +40,11 @@
                     <i class="bi bi-grid dashboard-icon"></i>
                     <div class="stat-number mt-3">@Model.TotalCategories</div>
                     <div class="stat-label">Total Categories</div>
-                </div>
-            </div>
-
-            <div class="col-6 col-lg-4">
-                <div class="stat-card">
-                    <i class="bi bi-check-circle dashboard-icon"></i>
-                    <div class="stat-number mt-3">@Model.ActiveCategories</div>
-                    <div class="stat-label">Active Categories</div>
-                </div>
-            </div>
-
-            <div class="col-6 col-lg-4">
-                <div class="stat-card">
-                    <i class="bi bi-pause-circle dashboard-icon"></i>
-                    <div class="stat-number mt-3">@Model.InactiveCategories</div>
-                    <div class="stat-label">Inactive Categories</div>
+                    <div class="text-secondary small mt-2">
+                        <span class="text-success">@Model.ActiveCategories Active</span>
+                        <span class="mx-1">|</span>
+                        <span class="text-danger">@Model.InactiveCategories Inactive</span>
+                    </div>
                 </div>
             </div>
 
@@ -64,6 +53,14 @@
                     <i class="bi bi-geo-alt dashboard-icon"></i>
                     <div class="stat-number mt-3">@Model.TotalAreas</div>
                     <div class="stat-label">Areas</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-4">
+                <div class="stat-card">
+                    <i class="bi bi-shop dashboard-icon"></i>
+                    <div class="stat-number mt-3">@Model.TotalShops</div>
+                    <div class="stat-label">Total Shops</div>
                 </div>
             </div>
 

@@ -1,5 +1,4 @@
-﻿
-using MolTol.Models;
+﻿using MolTol.Models;
 
 namespace MolTol.Models.ViewModels;
 
@@ -10,6 +9,7 @@ public class AdminDashboardViewModel
     public int ActiveCategories { get; set; }
     public int InactiveCategories { get; set; }
     public int TotalAreas { get; set; }
+    public int TotalShops { get; set; }
     public int TotalReports { get; set; }
     public int PendingReports { get; set; }
 
