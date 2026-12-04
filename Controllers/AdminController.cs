@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using MolTol.Hubs;
 using MolTol.Interfaces;
+using MolTol.Models;
 using MolTol.Models.ViewModels;
 
 namespace MolTol.Controllers;
@@ -33,9 +34,10 @@ public class AdminController : Controller
         _notificationHub = notificationHub;
     }
 
+    
     [HttpGet]
     public async Task<IActionResult> Index(
-        CancellationToken cancellationToken)
+    CancellationToken cancellationToken)
     {
         var products = await _productRepository.GetAllAsync(
             activeOnly: false,
@@ -53,6 +55,8 @@ public class AdminController : Controller
         {
             TotalProducts = products.Count,
             TotalCategories = categories.Count,
+            ActiveCategories = categories.Count(c => c.IsActive),
+            InactiveCategories = categories.Count(c => !c.IsActive),
             TotalAreas = areas.Count,
             TotalReports = await _priceReportRepository.CountAsync(
                 cancellationToken: cancellationToken),
@@ -68,6 +72,189 @@ public class AdminController : Controller
         };
 
         return View(model);
+    }
+
+
+    [HttpGet]
+    public async Task<IActionResult> Categories(
+        CancellationToken cancellationToken)
+    {
+        var categories = await _categoryRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        return View(categories);
+    }
+
+    [HttpGet]
+    public IActionResult CreateCategory()
+    {
+        return View(new Category { IsActive = true });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateCategory(
+        Category category,
+        CancellationToken cancellationToken)
+    {
+        category.Name = category.Name?.Trim() ?? string.Empty;
+        category.Description = category.Description?.Trim();
+
+        if (string.IsNullOrWhiteSpace(category.Name))
+        {
+            ModelState.AddModelError(
+                nameof(category.Name),
+                "Category name is required.");
+        }
+
+        var existingCategories = await _categoryRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        if (existingCategories.Any(c =>
+            c.Name.Equals(
+                category.Name,
+                StringComparison.OrdinalIgnoreCase)))
+        {
+            ModelState.AddModelError(
+                nameof(category.Name),
+                "A category with this name already exists.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(category);
+        }
+
+        category.IsActive = true;
+
+        await _categoryRepository.AddAsync(
+            category,
+            cancellationToken);
+
+        TempData["Success"] = "Category added successfully.";
+
+        return RedirectToAction(nameof(Categories));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EditCategory(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var category = await _categoryRepository.GetByIdAsync(
+            id,
+            cancellationToken);
+
+        if (category is null)
+        {
+            return NotFound();
+        }
+
+        return View(category);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditCategory(
+        Category category,
+        CancellationToken cancellationToken)
+    {
+        category.Name = category.Name?.Trim() ?? string.Empty;
+        category.Description = category.Description?.Trim();
+
+        if (category.CategoryId <= 0)
+        {
+            return BadRequest();
+        }
+
+        var existingCategory = await _categoryRepository.GetByIdAsync(
+            category.CategoryId,
+            cancellationToken);
+
+        if (existingCategory is null)
+        {
+            return NotFound();
+        }
+
+        if (string.IsNullOrWhiteSpace(category.Name))
+        {
+            ModelState.AddModelError(
+                nameof(category.Name),
+                "Category name is required.");
+        }
+
+        var allCategories = await _categoryRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        if (allCategories.Any(c =>
+            c.CategoryId != category.CategoryId &&
+            c.Name.Equals(
+                category.Name,
+                StringComparison.OrdinalIgnoreCase)))
+        {
+            ModelState.AddModelError(
+                nameof(category.Name),
+                "Another category already uses this name.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            category.IsActive = existingCategory.IsActive;
+            return View(category);
+        }
+
+        category.IsActive = existingCategory.IsActive;
+
+        await _categoryRepository.UpdateAsync(
+            category,
+            cancellationToken);
+
+        TempData["Success"] = "Category updated successfully.";
+
+        return RedirectToAction(nameof(Categories));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetCategoryStatus(
+        int categoryId,
+        bool isActive,
+        CancellationToken cancellationToken)
+    {
+        if (categoryId <= 0)
+        {
+            return BadRequest();
+        }
+
+        var category = await _categoryRepository.GetByIdAsync(
+            categoryId,
+            cancellationToken);
+
+        if (category is null)
+        {
+            return NotFound();
+        }
+
+        var updated = await _categoryRepository.SetActiveAsync(
+            categoryId,
+            isActive,
+            cancellationToken);
+
+        if (!updated)
+        {
+            TempData["Error"] = "Unable to update category status.";
+        }
+        else
+        {
+            TempData["Success"] = isActive
+                ? "Category activated successfully."
+                : "Category deactivated successfully.";
+        }
+
+        return RedirectToAction(nameof(Categories));
     }
 
     [HttpPost]

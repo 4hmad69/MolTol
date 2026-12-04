@@ -1,0 +1,123 @@
+﻿@model IReadOnlyList<MolTol.Models.Category>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+@await Html.PartialAsync("_AdminNavbar")
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="text-primary fw-bold">Manage Categories</h2>
+            <p class="text-secondary mb-0">Manage grocery and household product categories.</p>
+        </div>
+
+        <a asp-action="CreateCategory" class="btn btn-primary">
+            Add Category
+        </a>
+    </div>
+
+    @if (TempData["Success"] is not null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] is not null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-4">
+                                    No categories found.
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var category in Model)
+                            {
+                                <tr>
+                                    <td>@category.CategoryId</td>
+                                    <td class="fw-semibold">@category.Name</td>
+                                    <td>@(string.IsNullOrWhiteSpace(category.Description) ? "—" : category.Description)</td>
+                                    <td>
+                                        @if (category.IsActive)
+                                        {
+                                            <span class="badge bg-success">Active</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Inactive</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <a asp-action="EditCategory"
+                                               asp-route-id="@category.CategoryId"
+                                               class="btn btn-sm btn-outline-primary">
+                                                Edit
+                                            </a>
+
+                                            @if (category.IsActive)
+                                            {
+                                                <form asp-action="SetCategoryStatus" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="categoryId" value="@category.CategoryId" />
+                                                    <input type="hidden" name="isActive" value="false" />
+
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                        Deactivate
+                                                    </button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <form asp-action="SetCategoryStatus" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="categoryId" value="@category.CategoryId" />
+                                                    <input type="hidden" name="isActive" value="true" />
+
+                                                    <button type="submit" class="btn btn-sm btn-outline-success">
+                                                        Activate
+                                                    </button>
+                                                </form>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn btn-outline-secondary mt-4">
+        Back to Dashboard
+    </a>
+</div>
