@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.SignalR;
 using MolTol.Hubs;
 using MolTol.Interfaces;
@@ -34,10 +36,9 @@ public class AdminController : Controller
         _notificationHub = notificationHub;
     }
 
-    
     [HttpGet]
     public async Task<IActionResult> Index(
-    CancellationToken cancellationToken)
+        CancellationToken cancellationToken)
     {
         var products = await _productRepository.GetAllAsync(
             activeOnly: false,
@@ -74,6 +75,263 @@ public class AdminController : Controller
         return View(model);
     }
 
+    [HttpGet]
+    public async Task<IActionResult> Products(
+        CancellationToken cancellationToken)
+    {
+        var products = await _productRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        return View(products);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> CreateProduct(
+        CancellationToken cancellationToken)
+    {
+        await LoadCategoriesAsync(
+            activeOnly: true,
+            cancellationToken);
+
+        return View(new Product { IsActive = true });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateProduct(
+        Product product,
+        CancellationToken cancellationToken)
+    {
+        product.Name = product.Name?.Trim() ?? string.Empty;
+        product.Unit = product.Unit?.Trim() ?? string.Empty;
+
+        if (string.IsNullOrWhiteSpace(product.Name))
+        {
+            ModelState.AddModelError(
+                nameof(product.Name),
+                "Product name is required.");
+        }
+
+        if (string.IsNullOrWhiteSpace(product.Unit))
+        {
+            ModelState.AddModelError(
+                nameof(product.Unit),
+                "Product unit is required.");
+        }
+
+        var categories = await _categoryRepository.GetAllAsync(
+            activeOnly: true,
+            cancellationToken: cancellationToken);
+
+        if (product.CategoryId <= 0 ||
+            !categories.Any(c => c.CategoryId == product.CategoryId))
+        {
+            ModelState.AddModelError(
+                nameof(product.CategoryId),
+                "Please select a valid active category.");
+        }
+
+        var existingProducts = await _productRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        if (existingProducts.Any(p =>
+            p.CategoryId == product.CategoryId &&
+            p.Name.Equals(
+                product.Name,
+                StringComparison.OrdinalIgnoreCase)))
+        {
+            ModelState.AddModelError(
+                nameof(product.Name),
+                "This product already exists in the selected category.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            await LoadCategoriesAsync(
+                activeOnly: true,
+                cancellationToken);
+
+            return View(product);
+        }
+
+        product.IsActive = true;
+
+        await _productRepository.AddAsync(
+            product,
+            cancellationToken);
+
+        TempData["Success"] = "Product added successfully.";
+
+        return RedirectToAction(nameof(Products));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EditProduct(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var product = await _productRepository.GetByIdAsync(
+            id,
+            cancellationToken);
+
+        if (product is null)
+        {
+            return NotFound();
+        }
+
+        await LoadCategoriesAsync(
+            activeOnly: false,
+            cancellationToken);
+
+        return View(product);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditProduct(
+        Product product,
+        CancellationToken cancellationToken)
+    {
+        product.Name = product.Name?.Trim() ?? string.Empty;
+        product.Unit = product.Unit?.Trim() ?? string.Empty;
+
+        if (product.ProductId <= 0)
+        {
+            return BadRequest();
+        }
+
+        var existingProduct = await _productRepository.GetByIdAsync(
+            product.ProductId,
+            cancellationToken);
+
+        if (existingProduct is null)
+        {
+            return NotFound();
+        }
+
+        if (string.IsNullOrWhiteSpace(product.Name))
+        {
+            ModelState.AddModelError(
+                nameof(product.Name),
+                "Product name is required.");
+        }
+
+        if (string.IsNullOrWhiteSpace(product.Unit))
+        {
+            ModelState.AddModelError(
+                nameof(product.Unit),
+                "Product unit is required.");
+        }
+
+        var categories = await _categoryRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        var selectedCategory = categories.FirstOrDefault(
+            c => c.CategoryId == product.CategoryId);
+
+        if (selectedCategory is null ||
+            (!selectedCategory.IsActive &&
+             product.CategoryId != existingProduct.CategoryId))
+        {
+            ModelState.AddModelError(
+                nameof(product.CategoryId),
+                "Please select a valid active category.");
+        }
+
+        var allProducts = await _productRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        if (allProducts.Any(p =>
+            p.ProductId != product.ProductId &&
+            p.CategoryId == product.CategoryId &&
+            p.Name.Equals(
+                product.Name,
+                StringComparison.OrdinalIgnoreCase)))
+        {
+            ModelState.AddModelError(
+                nameof(product.Name),
+                "Another product with this name already exists in the selected category.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            product.IsActive = existingProduct.IsActive;
+
+            await LoadCategoriesAsync(
+                activeOnly: false,
+                cancellationToken);
+
+            return View(product);
+        }
+
+        product.IsActive = existingProduct.IsActive;
+
+        await _productRepository.UpdateAsync(
+            product,
+            cancellationToken);
+
+        TempData["Success"] = "Product updated successfully.";
+
+        return RedirectToAction(nameof(Products));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetProductStatus(
+        int productId,
+        bool isActive,
+        CancellationToken cancellationToken)
+    {
+        if (productId <= 0)
+        {
+            return BadRequest();
+        }
+
+        var product = await _productRepository.GetByIdAsync(
+            productId,
+            cancellationToken);
+
+        if (product is null)
+        {
+            return NotFound();
+        }
+
+        var updated = await _productRepository.SetActiveAsync(
+            productId,
+            isActive,
+            cancellationToken);
+
+        if (!updated)
+        {
+            TempData["Error"] = "Unable to update product status.";
+        }
+        else
+        {
+            TempData["Success"] = isActive
+                ? "Product activated successfully."
+                : "Product deactivated successfully.";
+        }
+
+        return RedirectToAction(nameof(Products));
+    }
+
+    private async Task LoadCategoriesAsync(
+        bool activeOnly,
+        CancellationToken cancellationToken)
+    {
+        var categories = await _categoryRepository.GetAllAsync(
+            activeOnly: activeOnly,
+            cancellationToken: cancellationToken);
+
+        ViewBag.Categories = new SelectList(
+            categories,
+            "CategoryId",
+            "Name");
+    }
 
     [HttpGet]
     public async Task<IActionResult> Categories(
