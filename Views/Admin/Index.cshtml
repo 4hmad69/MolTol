@@ -27,7 +27,7 @@
 
         <div class="row g-4">
 
-            <div class="col-6 col-lg-3">
+            <div class="col-6 col-lg-4">
                 <div class="stat-card">
                     <i class="bi bi-box-seam dashboard-icon"></i>
                     <div class="stat-number mt-3">@Model.TotalProducts</div>
@@ -35,15 +35,31 @@
                 </div>
             </div>
 
-            <div class="col-6 col-lg-3">
+            <div class="col-6 col-lg-4">
                 <div class="stat-card">
                     <i class="bi bi-grid dashboard-icon"></i>
                     <div class="stat-number mt-3">@Model.TotalCategories</div>
-                    <div class="stat-label">Categories</div>
+                    <div class="stat-label">Total Categories</div>
                 </div>
             </div>
 
-            <div class="col-6 col-lg-3">
+            <div class="col-6 col-lg-4">
+                <div class="stat-card">
+                    <i class="bi bi-check-circle dashboard-icon"></i>
+                    <div class="stat-number mt-3">@Model.ActiveCategories</div>
+                    <div class="stat-label">Active Categories</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-4">
+                <div class="stat-card">
+                    <i class="bi bi-pause-circle dashboard-icon"></i>
+                    <div class="stat-number mt-3">@Model.InactiveCategories</div>
+                    <div class="stat-label">Inactive Categories</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-4">
                 <div class="stat-card">
                     <i class="bi bi-geo-alt dashboard-icon"></i>
                     <div class="stat-number mt-3">@Model.TotalAreas</div>
@@ -51,7 +67,7 @@
                 </div>
             </div>
 
-            <div class="col-6 col-lg-3">
+            <div class="col-6 col-lg-4">
                 <div class="stat-card">
                     <i class="bi bi-clock-history dashboard-icon"></i>
                     <div class="stat-number mt-3" id="pendingReportsCount">@Model.PendingReports</div>
@@ -80,7 +96,7 @@
                         available on MolTol.
                     </p>
 
-                    <a href="#products" class="btn btn-outline-custom w-100">
+                    <a asp-controller="Admin" asp-action="Products" class="btn btn-outline-custom w-100">
                         Manage Products
                     </a>
                 </div>
@@ -99,7 +115,7 @@
                         grocery categories.
                     </p>
 
-                    <a href="#categories" class="btn btn-outline-custom w-100">
+                    <a asp-controller="Admin" asp-action="Categories" class="btn btn-outline-custom w-100">
                         Manage Categories
                     </a>
                 </div>
@@ -118,7 +134,7 @@
                         locations.
                     </p>
 
-                    <a href="#areas" class="btn btn-outline-custom w-100">
+                    <a asp-controller="Admin" asp-action="Areas" class="btn btn-outline-custom w-100">
                         Manage Areas
                     </a>
                 </div>
