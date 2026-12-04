@@ -76,6 +76,210 @@ public class AdminController : Controller
     }
 
     [HttpGet]
+    public async Task<IActionResult> Shops(
+        CancellationToken cancellationToken)
+    {
+        var shops = await _shopRepository.GetAllAsync(
+            cancellationToken: cancellationToken);
+
+        return View(shops);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> CreateShop(
+        CancellationToken cancellationToken)
+    {
+        await LoadAreasAsync(
+            activeOnly: true,
+            cancellationToken);
+
+        return View(new Shop());
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateShop(
+        Shop shop,
+        CancellationToken cancellationToken)
+    {
+        shop.Name = shop.Name?.Trim() ?? string.Empty;
+
+        if (string.IsNullOrWhiteSpace(shop.Name))
+        {
+            ModelState.AddModelError(
+                nameof(shop.Name),
+                "Shop name is required.");
+        }
+
+        var areas = await _areaRepository.GetAllAsync(
+            activeOnly: true,
+            cancellationToken: cancellationToken);
+
+        if (shop.AreaId <= 0 ||
+            !areas.Any(a => a.AreaId == shop.AreaId))
+        {
+            ModelState.AddModelError(
+                nameof(shop.AreaId),
+                "Please select a valid active area.");
+        }
+
+        var existingShops = await _shopRepository.GetAllAsync(
+            cancellationToken: cancellationToken);
+
+        if (existingShops.Any(s =>
+            s.AreaId == shop.AreaId &&
+            s.Name.Equals(
+                shop.Name,
+                StringComparison.OrdinalIgnoreCase)))
+        {
+            ModelState.AddModelError(
+                nameof(shop.Name),
+                "A shop with this name already exists in the selected area.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            await LoadAreasAsync(
+                activeOnly: true,
+                cancellationToken);
+
+            return View(shop);
+        }
+
+        shop.Status = "Approved";
+        shop.SuggestedByUserId = null;
+
+        await _shopRepository.AddAsync(
+            shop,
+            cancellationToken);
+
+        TempData["Success"] = "Shop added successfully.";
+
+        return RedirectToAction(nameof(Shops));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EditShop(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var shop = await _shopRepository.GetByIdAsync(
+            id,
+            cancellationToken);
+
+        if (shop is null)
+        {
+            return NotFound();
+        }
+
+        await LoadAreasAsync(
+            activeOnly: false,
+            cancellationToken);
+
+        return View(shop);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditShop(
+        Shop shop,
+        CancellationToken cancellationToken)
+    {
+        shop.Name = shop.Name?.Trim() ?? string.Empty;
+
+        if (shop.ShopId <= 0)
+        {
+            return BadRequest();
+        }
+
+        var existingShop = await _shopRepository.GetByIdAsync(
+            shop.ShopId,
+            cancellationToken);
+
+        if (existingShop is null)
+        {
+            return NotFound();
+        }
+
+        if (string.IsNullOrWhiteSpace(shop.Name))
+        {
+            ModelState.AddModelError(
+                nameof(shop.Name),
+                "Shop name is required.");
+        }
+
+        var areas = await _areaRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        var selectedArea = areas.FirstOrDefault(
+            a => a.AreaId == shop.AreaId);
+
+        if (selectedArea is null ||
+            (!selectedArea.IsActive &&
+             shop.AreaId != existingShop.AreaId))
+        {
+            ModelState.AddModelError(
+                nameof(shop.AreaId),
+                "Please select a valid active area.");
+        }
+
+        var allShops = await _shopRepository.GetAllAsync(
+            cancellationToken: cancellationToken);
+
+        if (allShops.Any(s =>
+            s.ShopId != shop.ShopId &&
+            s.AreaId == shop.AreaId &&
+            s.Name.Equals(
+                shop.Name,
+                StringComparison.OrdinalIgnoreCase)))
+        {
+            ModelState.AddModelError(
+                nameof(shop.Name),
+                "Another shop with this name already exists in the selected area.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            shop.Status = existingShop.Status;
+            shop.CreatedAt = existingShop.CreatedAt;
+            shop.SuggestedByUserId = existingShop.SuggestedByUserId;
+
+            await LoadAreasAsync(
+                activeOnly: false,
+                cancellationToken);
+
+            return View(shop);
+        }
+
+        shop.Status = existingShop.Status;
+        shop.CreatedAt = existingShop.CreatedAt;
+        shop.SuggestedByUserId = existingShop.SuggestedByUserId;
+
+        await _shopRepository.UpdateAsync(
+            shop,
+            cancellationToken);
+
+        TempData["Success"] = "Shop updated successfully.";
+
+        return RedirectToAction(nameof(Shops));
+    }
+
+    private async Task LoadAreasAsync(
+        bool activeOnly,
+        CancellationToken cancellationToken)
+    {
+        var areas = await _areaRepository.GetAllAsync(
+            activeOnly: activeOnly,
+            cancellationToken: cancellationToken);
+
+        ViewBag.Areas = new SelectList(
+            areas,
+            "AreaId",
+            "Name");
+    }
+
+    [HttpGet]
     public async Task<IActionResult> Areas(
         CancellationToken cancellationToken)
     {

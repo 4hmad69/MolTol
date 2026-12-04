@@ -1,0 +1,102 @@
+﻿@model MolTol.Models.Shop
+
+@{
+    ViewData["Title"] = "Edit Shop";
+}
+
+@await Html.PartialAsync("_AdminNavbar")
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            <div class="mb-4">
+                <h2 class="text-primary fw-bold">Edit Shop</h2>
+                <p class="text-secondary">
+                    Update the shop name or its area.
+                </p>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+
+                    <form asp-action="EditShop" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" asp-for="ShopId" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold">
+                                Shop Name
+                            </label>
+
+                            <input asp-for="Name"
+                                   class="form-control"
+                                   placeholder="Enter shop name" />
+
+                            <span asp-validation-for="Name"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AreaId" class="form-label fw-semibold">
+                                Area
+                            </label>
+
+                            <select asp-for="AreaId"
+                                    asp-items="ViewBag.Areas"
+                                    class="form-select">
+                                <option value="">Select an area</option>
+                            </select>
+
+                            <span asp-validation-for="AreaId"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                Current Status
+                            </label>
+
+                            <div>
+                                @if (Model.Status == "Approved")
+                                {
+                                    <span class="badge bg-success">Approved</span>
+                                }
+                                else if (Model.Status == "Rejected")
+                                {
+                                    <span class="badge bg-danger">Rejected</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                Save Changes
+                            </button>
+
+                            <a asp-action="Shops"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

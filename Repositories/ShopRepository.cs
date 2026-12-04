@@ -64,16 +64,17 @@ public class ShopRepository : IShopRepository
                 cancellationToken: cancellationToken));
     }
 
+
     public async Task<int> AddAsync(
         Shop shop,
         CancellationToken cancellationToken = default)
     {
         const string sql = """
-            INSERT INTO Shops (Name, AreaId, Status, SuggestedByUserId)
-            VALUES (@Name, @AreaId, 'Pending', @SuggestedByUserId);
+        INSERT INTO Shops (Name, AreaId, Status, SuggestedByUserId)
+        VALUES (@Name, @AreaId, @Status, @SuggestedByUserId);
 
-            SELECT CAST(SCOPE_IDENTITY() AS INT);
-            """;
+        SELECT CAST(SCOPE_IDENTITY() AS INT);
+        """;
 
         await using var connection = _connectionFactory.CreateConnection();
 
@@ -84,10 +85,12 @@ public class ShopRepository : IShopRepository
                 {
                     shop.Name,
                     shop.AreaId,
+                    shop.Status,
                     shop.SuggestedByUserId
                 },
                 cancellationToken: cancellationToken));
     }
+
 
     public async Task<bool> UpdateAsync(
         Shop shop,
