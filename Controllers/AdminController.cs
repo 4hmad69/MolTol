@@ -76,6 +76,186 @@ public class AdminController : Controller
     }
 
     [HttpGet]
+    public async Task<IActionResult> Areas(
+        CancellationToken cancellationToken)
+    {
+        var areas = await _areaRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        return View(areas);
+    }
+
+    [HttpGet]
+    public IActionResult CreateArea()
+    {
+        return View(new Area { IsActive = true });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateArea(
+        Area area,
+        CancellationToken cancellationToken)
+    {
+        area.Name = area.Name?.Trim() ?? string.Empty;
+
+        if (string.IsNullOrWhiteSpace(area.Name))
+        {
+            ModelState.AddModelError(
+                nameof(area.Name),
+                "Area name is required.");
+        }
+
+        var existingAreas = await _areaRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        if (existingAreas.Any(a =>
+            a.Name.Equals(
+                area.Name,
+                StringComparison.OrdinalIgnoreCase)))
+        {
+            ModelState.AddModelError(
+                nameof(area.Name),
+                "An area with this name already exists.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(area);
+        }
+
+        area.IsActive = true;
+
+        await _areaRepository.AddAsync(
+            area,
+            cancellationToken);
+
+        TempData["Success"] = "Area added successfully.";
+
+        return RedirectToAction(nameof(Areas));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EditArea(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var area = await _areaRepository.GetByIdAsync(
+            id,
+            cancellationToken);
+
+        if (area is null)
+        {
+            return NotFound();
+        }
+
+        return View(area);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditArea(
+        Area area,
+        CancellationToken cancellationToken)
+    {
+        area.Name = area.Name?.Trim() ?? string.Empty;
+
+        if (area.AreaId <= 0)
+        {
+            return BadRequest();
+        }
+
+        var existingArea = await _areaRepository.GetByIdAsync(
+            area.AreaId,
+            cancellationToken);
+
+        if (existingArea is null)
+        {
+            return NotFound();
+        }
+
+        if (string.IsNullOrWhiteSpace(area.Name))
+        {
+            ModelState.AddModelError(
+                nameof(area.Name),
+                "Area name is required.");
+        }
+
+        var allAreas = await _areaRepository.GetAllAsync(
+            activeOnly: false,
+            cancellationToken: cancellationToken);
+
+        if (allAreas.Any(a =>
+            a.AreaId != area.AreaId &&
+            a.Name.Equals(
+                area.Name,
+                StringComparison.OrdinalIgnoreCase)))
+        {
+            ModelState.AddModelError(
+                nameof(area.Name),
+                "Another area already uses this name.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            area.IsActive = existingArea.IsActive;
+            return View(area);
+        }
+
+        area.IsActive = existingArea.IsActive;
+
+        await _areaRepository.UpdateAsync(
+            area,
+            cancellationToken);
+
+        TempData["Success"] = "Area updated successfully.";
+
+        return RedirectToAction(nameof(Areas));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetAreaStatus(
+        int areaId,
+        bool isActive,
+        CancellationToken cancellationToken)
+    {
+        if (areaId <= 0)
+        {
+            return BadRequest();
+        }
+
+        var area = await _areaRepository.GetByIdAsync(
+            areaId,
+            cancellationToken);
+
+        if (area is null)
+        {
+            return NotFound();
+        }
+
+        var updated = await _areaRepository.SetActiveAsync(
+            areaId,
+            isActive,
+            cancellationToken);
+
+        if (!updated)
+        {
+            TempData["Error"] = "Unable to update area status.";
+        }
+        else
+        {
+            TempData["Success"] = isActive
+                ? "Area activated successfully."
+                : "Area deactivated successfully.";
+        }
+
+        return RedirectToAction(nameof(Areas));
+    }
+
+    [HttpGet]
     public async Task<IActionResult> Products(
         CancellationToken cancellationToken)
     {
