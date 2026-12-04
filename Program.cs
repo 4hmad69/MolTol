@@ -23,7 +23,9 @@ builder.Services
     })
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
-
+builder.Services.AddScoped<
+    IUserClaimsPrincipalFactory<ApplicationUser>,
+    FullNameClaimsPrincipalFactory>();
 builder.Services.AddSingleton<SqlConnectionFactory>();
 
 builder.Services.AddScoped<IRepository<Category>>(serviceProvider =>

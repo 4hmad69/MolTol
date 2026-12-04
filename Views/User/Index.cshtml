@@ -9,7 +9,7 @@
 <section class="dashboard-header">
     <div class="container">
         <h2 class="dashboard-title">
-            Welcome Back, @User.Identity?.Name!
+            Welcome Back, @(User.FindFirst("FullName")?.Value ?? User.Identity?.Name)!
         </h2>
 
         <p class="text-secondary mb-0">

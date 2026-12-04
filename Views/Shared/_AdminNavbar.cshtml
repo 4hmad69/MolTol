@@ -72,7 +72,7 @@
 
                 <span class="fw-semibold text-primary">
                     <i class="bi bi-shield-lock me-1"></i>
-                    @User.Identity?.Name
+                    @(User.FindFirst("FullName")?.Value ?? User.Identity?.Name)
                 </span>
 
                 <a asp-controller="Home" asp-action="Index"
