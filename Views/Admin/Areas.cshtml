@@ -38,6 +38,23 @@
 
     <div class="card border-0 shadow-sm">
         <div class="card-body">
+
+            <div class="mb-4">
+                <div class="input-group">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text"
+                           id="areaSearch"
+                           class="form-control"
+                           placeholder="Search by area name, ID or status..."
+                           autocomplete="off" />
+                </div>
+                <small class="text-secondary" id="areaSearchCount">
+                    Showing @Model.Count areas
+                </small>
+            </div>
+
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
                     <thead class="table-light">
@@ -49,7 +66,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="areasTable">
                         @if (Model.Count == 0)
                         {
                             <tr>
@@ -62,7 +79,7 @@
                         {
                             @foreach (var area in Model)
                             {
-                                <tr>
+                                <tr data-search="@($"{area.AreaId} {area.Name} {(area.IsActive ? "Active" : "Inactive")}")">
                                     <td>@area.AreaId</td>
                                     <td class="fw-semibold">@area.Name</td>
                                     <td>
@@ -112,6 +129,12 @@
                                 </tr>
                             }
                         }
+
+                        <tr id="noAreaResults" style="display: none;">
+                            <td colspan="4" class="text-center text-secondary py-4">
+                                No matching areas found.
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -122,3 +145,37 @@
         Back to Dashboard
     </a>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("areaSearch");
+            const table = document.getElementById("areasTable");
+            const searchCount = document.getElementById("areaSearchCount");
+            const noResults = document.getElementById("noAreaResults");
+            const rows = table.querySelectorAll("tr[data-search]");
+
+            searchInput.addEventListener("input", function () {
+                const searchValue = searchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                rows.forEach(row => {
+                    const searchText = row.dataset.search.toLowerCase();
+                    const matches = searchText.includes(searchValue);
+
+                    row.style.display = matches ? "" : "none";
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+                });
+
+                noResults.style.display =
+                    rows.length > 0 && visibleCount === 0 ? "" : "none";
+
+                searchCount.textContent =
+                    `Showing ${visibleCount} of ${rows.length} areas`;
+            });
+        });
+    </script>
+}

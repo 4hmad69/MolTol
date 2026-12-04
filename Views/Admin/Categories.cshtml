@@ -36,6 +36,23 @@
 
     <div class="card border-0 shadow-sm">
         <div class="card-body">
+
+            <div class="mb-4">
+                <div class="input-group">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text"
+                           id="categorySearch"
+                           class="form-control"
+                           placeholder="Search by category name, ID, description or status..."
+                           autocomplete="off" />
+                </div>
+                <small class="text-secondary" id="categorySearchCount">
+                    Showing @Model.Count categories
+                </small>
+            </div>
+
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
                     <thead class="table-light">
@@ -47,7 +64,7 @@
                             <th>Actions</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="categoriesTable">
                         @if (Model.Count == 0)
                         {
                             <tr>
@@ -60,7 +77,7 @@
                         {
                             @foreach (var category in Model)
                             {
-                                <tr>
+                                <tr data-search="@($"{category.CategoryId} {category.Name} {category.Description} {(category.IsActive ? "Active" : "Inactive")}")">
                                     <td>@category.CategoryId</td>
                                     <td class="fw-semibold">@category.Name</td>
                                     <td>@(string.IsNullOrWhiteSpace(category.Description) ? "—" : category.Description)</td>
@@ -111,6 +128,12 @@
                                 </tr>
                             }
                         }
+
+                        <tr id="noCategoryResults" style="display: none;">
+                            <td colspan="5" class="text-center text-secondary py-4">
+                                No matching categories found.
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -121,3 +144,37 @@
         Back to Dashboard
     </a>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("categorySearch");
+            const table = document.getElementById("categoriesTable");
+            const searchCount = document.getElementById("categorySearchCount");
+            const noResults = document.getElementById("noCategoryResults");
+            const rows = table.querySelectorAll("tr[data-search]");
+
+            searchInput.addEventListener("input", function () {
+                const searchValue = searchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                rows.forEach(row => {
+                    const searchText = row.dataset.search.toLowerCase();
+                    const matches = searchText.includes(searchValue);
+
+                    row.style.display = matches ? "" : "none";
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+                });
+
+                noResults.style.display =
+                    rows.length > 0 && visibleCount === 0 ? "" : "none";
+
+                searchCount.textContent =
+                    `Showing ${visibleCount} of ${rows.length} categories`;
+            });
+        });
+    </script>
+}
