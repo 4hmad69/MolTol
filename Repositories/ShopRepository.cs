@@ -64,17 +64,38 @@ public class ShopRepository : IShopRepository
                 cancellationToken: cancellationToken));
     }
 
+    public async Task<IReadOnlyList<Shop>> GetBySuggestedUserIdAsync(
+        string userId,
+        CancellationToken cancellationToken = default)
+    {
+        const string sql = """
+            SELECT ShopId, Name, AreaId, Status, CreatedAt, SuggestedByUserId
+            FROM Shops
+            WHERE SuggestedByUserId = @UserId
+            ORDER BY CreatedAt DESC;
+            """;
+
+        await using var connection = _connectionFactory.CreateConnection();
+
+        var shops = await connection.QueryAsync<Shop>(
+            new CommandDefinition(
+                sql,
+                new { UserId = userId },
+                cancellationToken: cancellationToken));
+
+        return shops.ToList();
+    }
 
     public async Task<int> AddAsync(
         Shop shop,
         CancellationToken cancellationToken = default)
     {
         const string sql = """
-        INSERT INTO Shops (Name, AreaId, Status, SuggestedByUserId)
-        VALUES (@Name, @AreaId, @Status, @SuggestedByUserId);
+            INSERT INTO Shops (Name, AreaId, Status, SuggestedByUserId)
+            VALUES (@Name, @AreaId, @Status, @SuggestedByUserId);
 
-        SELECT CAST(SCOPE_IDENTITY() AS INT);
-        """;
+            SELECT CAST(SCOPE_IDENTITY() AS INT);
+            """;
 
         await using var connection = _connectionFactory.CreateConnection();
 
@@ -90,7 +111,6 @@ public class ShopRepository : IShopRepository
                 },
                 cancellationToken: cancellationToken));
     }
-
 
     public async Task<bool> UpdateAsync(
         Shop shop,
@@ -115,9 +135,9 @@ public class ShopRepository : IShopRepository
     }
 
     public async Task<bool> UpdateStatusAsync(
-    int shopId,
-    string status,
-    CancellationToken cancellationToken = default)
+        int shopId,
+        string status,
+        CancellationToken cancellationToken = default)
     {
         if (status is not ("Approved" or "Rejected"))
         {
@@ -127,11 +147,11 @@ public class ShopRepository : IShopRepository
         }
 
         const string sql = """
-        UPDATE Shops
-        SET Status = @Status
-        WHERE ShopId = @ShopId
-          AND Status = 'Pending';
-        """;
+            UPDATE Shops
+            SET Status = @Status
+            WHERE ShopId = @ShopId
+              AND Status = 'Pending';
+            """;
 
         await using var connection = _connectionFactory.CreateConnection();
 

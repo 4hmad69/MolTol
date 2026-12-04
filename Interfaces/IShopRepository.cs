@@ -1,5 +1,6 @@
 ﻿
 using MolTol.Models;
+
 namespace MolTol.Interfaces;
 
 public interface IShopRepository
@@ -11,6 +12,10 @@ public interface IShopRepository
 
     Task<Shop?> GetByIdAsync(
         int shopId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Shop>> GetBySuggestedUserIdAsync(
+        string userId,
         CancellationToken cancellationToken = default);
 
     Task<int> AddAsync(

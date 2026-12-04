@@ -32,6 +32,11 @@
                     <i class="bi bi-box-seam dashboard-icon"></i>
                     <div class="stat-number mt-3">@Model.TotalProducts</div>
                     <div class="stat-label">Products</div>
+                    <div class="text-secondary small mt-2">
+                        <span class="text-success">@Model.ActiveProducts Active</span>
+                        <span class="mx-1">|</span>
+                        <span class="text-danger">@Model.InactiveProducts Inactive</span>
+                    </div>
                 </div>
             </div>
 
@@ -53,6 +58,11 @@
                     <i class="bi bi-geo-alt dashboard-icon"></i>
                     <div class="stat-number mt-3">@Model.TotalAreas</div>
                     <div class="stat-label">Areas</div>
+                    <div class="text-secondary small mt-2">
+                        <span class="text-success">@Model.ActiveAreas Active</span>
+                        <span class="mx-1">|</span>
+                        <span class="text-danger">@Model.InactiveAreas Inactive</span>
+                    </div>
                 </div>
             </div>
 
@@ -377,7 +387,6 @@
 
             event.preventDefault();
 
-            const button = event.submitter;
             const buttons = form.closest("tr").querySelectorAll("button");
 
             buttons.forEach(item => item.disabled = true);

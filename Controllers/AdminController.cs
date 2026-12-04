@@ -61,6 +61,10 @@ public class AdminController : Controller
             TotalCategories = categories.Count,
             ActiveCategories = categories.Count(c => c.IsActive),
             InactiveCategories = categories.Count(c => !c.IsActive),
+            ActiveProducts = products.Count(p => p.IsActive),
+            InactiveProducts = products.Count(p => !p.IsActive),
+            ActiveAreas = areas.Count(a => a.IsActive),
+            InactiveAreas = areas.Count(a => !a.IsActive),
             TotalAreas = areas.Count,
             TotalShops = shops.Count,
             TotalReports = await _priceReportRepository.CountAsync(

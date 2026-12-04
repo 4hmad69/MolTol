@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
@@ -34,6 +35,7 @@ public class UserController : Controller
     [HttpGet]
     public async Task<IActionResult> Index(
         [FromQuery] string? status,
+        [FromQuery] string? shopStatus,
         CancellationToken cancellationToken)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -79,11 +81,22 @@ public class UserController : Controller
             userId,
             cancellationToken);
 
+        var shopSuggestions = await _shopRepository.GetBySuggestedUserIdAsync(
+            userId,
+            cancellationToken);
+
         var selectedStatus = status is not null &&
                              (status.Equals("Pending", StringComparison.OrdinalIgnoreCase) ||
                               status.Equals("Approved", StringComparison.OrdinalIgnoreCase) ||
                               status.Equals("Rejected", StringComparison.OrdinalIgnoreCase))
             ? status
+            : "All";
+
+        var selectedShopStatus = shopStatus is not null &&
+                                 (shopStatus.Equals("Pending", StringComparison.OrdinalIgnoreCase) ||
+                                  shopStatus.Equals("Approved", StringComparison.OrdinalIgnoreCase) ||
+                                  shopStatus.Equals("Rejected", StringComparison.OrdinalIgnoreCase))
+            ? shopStatus
             : "All";
 
         var filteredReportHistory = selectedStatus == "All"
@@ -92,6 +105,15 @@ public class UserController : Controller
                 .Where(report => string.Equals(
                     report.Status,
                     selectedStatus,
+                    StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+        var filteredShopSuggestions = selectedShopStatus == "All"
+            ? shopSuggestions
+            : shopSuggestions
+                .Where(shop => string.Equals(
+                    shop.Status,
+                    selectedShopStatus,
                     StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
@@ -114,9 +136,12 @@ public class UserController : Controller
             Areas = areas,
             Products = products,
             Shops = shops,
+            ShopSuggestions = filteredShopSuggestions,
             ReportHistory = filteredReportHistory,
             ReportStatus = selectedStatus
         };
+
+        ViewBag.ShopStatus = selectedShopStatus;
 
         return View(model);
     }
