@@ -18,7 +18,7 @@
                 <div class="col-lg-6">
                     <div class="home-hero-content">
                         <span class="home-eyebrow">
-                            <i class="bi bi-basket2 me-2"></i>
+                            <i class="bi bi-bag-check-fill me-2"></i>
                             SMARTER GROCERY SHOPPING
                         </span>
 
@@ -222,6 +222,8 @@
 
 @await Html.PartialAsync("_PublicFooter")
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css" />
+
 @section Scripts {
     <script>
         const priceEndpoint = '@Url.Action("GetPriceComparisons", "Home")';
@@ -409,6 +411,39 @@
         priceAreaFilter.addEventListener("change", () => {
             loadPrices();
             savePriceFilters();
+        });
+
+        const categoryIcons = [
+            ["dry fruit,nuts", "seedling"], ["fruit", "apple"], ["vegetable,sabzi", "carrot"],
+            ["bakery,biscuit,snack", "bread"], ["chai,coffee", "coffee"], ["beverage,drink", "cup"],
+            ["personal,toiletr,beauty", "perfume"], ["clean,laundry,household", "spray"],
+            ["oil,ghee", "droplet"], ["daal,pulse", "bowl-spoon"], ["dairy,milk", "milk"],
+            ["atta,flour", "wheat"], ["rice", "grain"], ["meat,chicken,poultry", "meat"],
+            ["fish", "fish"], ["spice,masala", "pepper"], ["salt,sugar", "salt"],
+            ["baby", "baby-bottle"], ["frozen", "snowflake"], ["sauce,pickle,jam", "bottle"],
+            ["noodle,pasta", "soup"], ["sweet,dessert", "candy"]
+        ];
+
+        document.querySelectorAll(".home-categories-section .custom-card").forEach(card => {
+            const box = card.querySelector(".category-icon");
+
+            if (!box) {
+                return;
+            }
+
+            const title = card.querySelector("h1, h2, h3, h4, h5, h6") ?? card;
+            const name = title.textContent.toLowerCase();
+            const match = categoryIcons.find(([words]) =>
+                words.split(",").some(word => name.includes(word)));
+            const iconClass = `ti ti-${match ? match[1] : "basket"}`;
+
+            if (box.tagName === "I") {
+                box.className = `category-icon ${iconClass}`;
+            } else {
+                const icon = document.createElement("i");
+                icon.className = iconClass;
+                box.replaceChildren(icon);
+            }
         });
 
         loadPrices();
