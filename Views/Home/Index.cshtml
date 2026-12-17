@@ -11,177 +11,247 @@
 
 @Html.AntiForgeryToken()
 
-<section class="hero-section">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-7">
-                <span class="badge rounded-pill text-bg-light p-2 mb-3">
-                    Smart Shopping Starts Here
-                </span>
+<main class="home-page">
+    <section class="home-hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="home-hero-content">
+                        <span class="home-eyebrow">
+                            <i class="bi bi-basket2 me-2"></i>
+                            SMARTER GROCERY SHOPPING
+                        </span>
 
-                <h1 class="hero-title">
-                    Compare Prices.
-                    <span>Shop Smarter.</span>
-                </h1>
+                        <h1 class="home-hero-title">
+                            Better prices.
+                            <span>Smarter choices.</span>
+                        </h1>
 
-                <p class="hero-text mt-3">
-                    Find and compare everyday grocery prices
-                    from local markets. MolTol helps you make
-                    informed shopping decisions and get better
-                    value for your money.
-                </p>
+                        <p class="home-hero-description">
+                            Compare everyday grocery prices across local markets
+                            and shops. Find better value for your money with MolTol.
+                        </p>
 
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="#prices" class="btn btn-primary-custom">
-                        Explore Prices
-                        <i class="bi bi-arrow-right ms-1"></i>
-                    </a>
+                        <div class="home-hero-actions">
+                            <a href="#prices" class="btn home-btn-primary">
+                                Compare Prices
+                                <i class="bi bi-arrow-right ms-2"></i>
+                            </a>
 
-                    <a asp-area="Identity" asp-page="/Account/Register"
-                       class="btn btn-outline-custom">
-                        Join MolTol
-                    </a>
+                            <a asp-area="Identity"
+                               asp-page="/Account/Register"
+                               class="btn home-btn-secondary">
+                                Join MolTol
+                            </a>
+                        </div>
+
+                        <div class="home-area-panel">
+                            <div class="home-area-heading">
+                                <span class="home-area-icon">
+                                    <i class="bi bi-geo-alt"></i>
+                                </span>
+
+                                <div>
+                                    <h2>Explore prices in your area</h2>
+                                    <p>Select your location to get started.</p>
+                                </div>
+                            </div>
+
+                            <label for="areaFilter" class="form-label">
+                                Your area
+                            </label>
+
+                            <div class="home-area-controls">
+                                <select id="areaFilter" class="form-select">
+                                    <option value="">All Areas</option>
+                                    @foreach (var area in Model.Areas)
+                                    {
+                                        if (area.AreaId == selectedAreaId)
+                                        {
+                                            <option value="@area.AreaId" selected>@area.Name</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@area.AreaId">@area.Name</option>
+                                        }
+                                    }
+                                </select>
+
+                                <a href="#prices" class="btn home-area-button">
+                                    Explore
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="home-hero-note">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Compare everyday essentials across local shops.
+                        </div>
+                    </div>
                 </div>
 
-                <p class="text-secondary mt-4 small">
-                    <i class="bi bi-check-circle-fill text-primary me-2"></i>
-                    Compare everyday essentials across local shops.
+                <div class="col-lg-6">
+                    <div class="home-hero-visual">
+                        <img src="~/images/moltol-hero.png"
+                             asp-append-version="true"
+                             alt="Fresh vegetables, rice, flour and cooking oil"
+                             class="home-hero-image" />
+
+                        <div class="home-image-caption">
+                            <span class="home-caption-icon">
+                                <i class="bi bi-bag-check-fill"></i>
+                            </span>
+                            <div>
+                                <strong>Everyday essentials</strong>
+                                <span>Shop thoughtfully. Save wisely.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-categories-section" id="categories">
+        <div class="container">
+            <div class="home-section-heading">
+                <span class="home-section-eyebrow">BROWSE & DISCOVER</span>
+                <h2>Shop by category</h2>
+                <p>
+                    Explore the products you need for your everyday household shopping.
                 </p>
             </div>
 
-            <div class="col-lg-5">
-                <div class="custom-card p-4">
-                    <h5 class="fw-bold mb-3">
-                        <i class="bi bi-geo-alt-fill text-primary me-2"></i>
-                        Find Prices Near You
-                    </h5>
+            @await Component.InvokeAsync("CategoryCards")
+        </div>
+    </section>
 
-                    <p class="text-secondary small">
-                        Select your area to explore local market prices.
+    <section class="home-prices-section" id="prices">
+        <div class="container">
+            <div class="home-section-heading">
+                <span class="home-section-eyebrow">LOCAL MARKET COMPARISON</span>
+                <h2>Compare market prices</h2>
+                <p>
+                    Find products, explore local shops and compare their listed prices.
+                </p>
+            </div>
+
+            <div class="home-filter-panel">
+                <div class="row g-3">
+                    <div class="col-lg-4 col-md-12">
+                        <label for="searchInput" class="form-label">
+                            Search product
+                        </label>
+
+                        <div class="home-input-wrapper">
+                            <i class="bi bi-search"></i>
+                            <input type="text"
+                                   id="searchInput"
+                                   class="form-control"
+                                   placeholder="Search groceries..."
+                                   value="@savedSearchTerm" />
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <label for="categoryFilter" class="form-label">
+                            Product category
+                        </label>
+
+                        <select id="categoryFilter" class="form-select">
+                            <option value="">All Categories</option>
+                            @foreach (var category in Model.Categories)
+                            {
+                                if (category.CategoryId == selectedCategoryId)
+                                {
+                                    <option value="@category.CategoryId" selected>@category.Name</option>
+                                }
+                                else
+                                {
+                                    <option value="@category.CategoryId">@category.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <label for="priceAreaFilter" class="form-label">
+                            Market area
+                        </label>
+
+                        <select id="priceAreaFilter" class="form-select">
+                            <option value="">All Areas</option>
+                            @foreach (var area in Model.Areas)
+                            {
+                                if (area.AreaId == selectedAreaId)
+                                {
+                                    <option value="@area.AreaId" selected>@area.Name</option>
+                                }
+                                else
+                                {
+                                    <option value="@area.AreaId">@area.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-price-table-wrapper">
+                <div class="home-table-heading">
+                    <div>
+                        <h3>Available market prices</h3>
+                        <p>Compare approved product prices from local shops.</p>
+                    </div>
+
+                    <span class="home-live-label">
+                        <span></span>
+                        Live comparison
+                    </span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table home-price-table align-middle">
+                        <thead>
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col">Shop</th>
+                                <th scope="col">Area</th>
+                                <th scope="col">Price</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="priceTableBody">
+                            <tr>
+                                <td colspan="4" class="home-table-message">
+                                    Loading prices...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="home-register-banner">
+                <div>
+                    <span>BE PART OF YOUR LOCAL MARKET</span>
+                    <h3>Make your shopping choices count.</h3>
+                    <p>
+                        Create an account to participate in the MolTol community.
                     </p>
-
-                    <label for="areaFilter" class="form-label">Select Your Area</label>
-
-                    <select id="areaFilter" class="form-select mb-3">
-                        <option value="">All Areas</option>
-                        @foreach (var area in Model.Areas)
-                        {
-                            if (area.AreaId == selectedAreaId)
-                            {
-                                <option value="@area.AreaId" selected>@area.Name</option>
-                            }
-                            else
-                            {
-                                <option value="@area.AreaId">@area.Name</option>
-                            }
-                        }
-                    </select>
-
-                    <a href="#prices" class="btn btn-primary-custom w-100">
-                        Explore Market Prices
-                    </a>
                 </div>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn home-btn-primary">
+                    Create Account
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
             </div>
         </div>
-    </div>
-</section>
-
-<section class="section-padding" id="categories">
-    <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="section-title">Explore Product Categories</h2>
-            <p class="section-subtitle">
-                Find prices for your everyday household essentials.
-            </p>
-        </div>
-
-        @await Component.InvokeAsync("CategoryCards")
-    </div>
-</section>
-
-<section class="section-padding bg-white" id="prices">
-    <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="section-title">Compare Local Market Prices</h2>
-            <p class="section-subtitle">
-                Compare everyday products across local markets.
-            </p>
-        </div>
-
-        <div class="row g-3 mb-4">
-            <div class="col-md-4">
-                <label for="searchInput" class="form-label">Search Product</label>
-                <input type="text" id="searchInput"
-                       class="form-control"
-                       placeholder="Enter product name..."
-                       value="@savedSearchTerm" />
-            </div>
-
-            <div class="col-md-4">
-                <label for="categoryFilter" class="form-label">Category</label>
-                <select id="categoryFilter" class="form-select">
-                    <option value="">All Categories</option>
-                    @foreach (var category in Model.Categories)
-                    {
-                        if (category.CategoryId == selectedCategoryId)
-                        {
-                            <option value="@category.CategoryId" selected>@category.Name</option>
-                        }
-                        else
-                        {
-                            <option value="@category.CategoryId">@category.Name</option>
-                        }
-                    }
-                </select>
-            </div>
-
-            <div class="col-md-4">
-                <label for="priceAreaFilter" class="form-label">Area</label>
-                <select id="priceAreaFilter" class="form-select">
-                    <option value="">All Areas</option>
-                    @foreach (var area in Model.Areas)
-                    {
-                        if (area.AreaId == selectedAreaId)
-                        {
-                            <option value="@area.AreaId" selected>@area.Name</option>
-                        }
-                        else
-                        {
-                            <option value="@area.AreaId">@area.Name</option>
-                        }
-                    }
-                </select>
-            </div>
-        </div>
-
-        <div class="table-responsive">
-            <table class="table table-bordered bg-white align-middle">
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Shop</th>
-                        <th>Area</th>
-                        <th>Price</th>
-                    </tr>
-                </thead>
-                <tbody id="priceTableBody">
-                    <tr>
-                        <td colspan="4" class="text-center text-secondary">
-                            Loading prices...
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="text-center mt-4">
-            <a asp-area="Identity" asp-page="/Account/Register"
-               class="btn btn-primary-custom">
-                Create Account to Participate
-            </a>
-        </div>
-    </div>
-</section>
+    </section>
+</main>
 
 @await Html.PartialAsync("_PublicFooter")
 
@@ -204,7 +274,7 @@
             const cell = document.createElement("td");
 
             cell.colSpan = 4;
-            cell.className = "text-center text-secondary";
+            cell.className = "home-table-message";
             cell.textContent = message;
 
             row.appendChild(cell);
@@ -232,7 +302,7 @@
                 areaCell.textContent = item.areaName;
 
                 const priceCell = document.createElement("td");
-                priceCell.className = "price";
+                priceCell.className = "home-price-value";
                 priceCell.textContent = `Rs. ${Number(item.price).toFixed(2)}`;
 
                 row.append(productCell, shopCell, areaCell, priceCell);
