@@ -7,115 +7,151 @@
 
 @await Html.PartialAsync("_AuthNavbar")
 
-<section class="auth-section">
+<section class="auth-section auth-login-section">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-5">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-12 col-md-10 col-lg-9">
 
-                <div class="auth-card">
+                <div class="auth-card auth-login-card">
+                    <div class="row g-0">
 
-                    <div class="text-center mb-4">
-                        <h2 class="auth-title mb-2">Welcome Back!</h2>
-                        <p class="text-secondary mb-0">
-                            Login to your MolTol account and explore local market prices.
-                        </p>
-                    </div>
+                        <div class="col-lg-5 auth-login-aside">
+                            <div class="auth-login-aside-content">
+                                <div class="auth-brand-mark">
+                                    <i class="bi bi-bag-check-fill"></i>
+                                </div>
 
-                    <form id="account" method="post" asp-route-returnUrl="@Model.ReturnUrl">
+                                <span class="auth-aside-label">WELCOME TO MOLTOL</span>
 
-                        <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3"
-                             role="alert"></div>
+                                <h2>Shop smarter with better price choices.</h2>
 
-                        <div class="mb-3">
-                            <label asp-for="Input.Email" class="form-label">Email Address</label>
-                            <input asp-for="Input.Email"
-                                   class="form-control"
-                                   autocomplete="username"
-                                   aria-required="true"
-                                   placeholder="Enter your email address" />
-                            <span asp-validation-for="Input.Email" class="text-danger"></span>
-                        </div>
+                                <p>
+                                    Explore local markets, compare grocery prices,
+                                    and make more informed shopping decisions.
+                                </p>
 
-                        <div class="mb-3">
-                            <label asp-for="Input.Password" class="form-label">Password</label>
-                            <input asp-for="Input.Password"
-                                   class="form-control"
-                                   autocomplete="current-password"
-                                   aria-required="true"
-                                   placeholder="Enter your password" />
-                            <span asp-validation-for="Input.Password" class="text-danger"></span>
-                        </div>
-
-                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-
-                            <div class="form-check">
-                                <input class="form-check-input" asp-for="Input.RememberMe" />
-                                <label class="form-check-label" asp-for="Input.RememberMe">
-                                    Remember me
-                                </label>
+                                <div class="auth-aside-points">
+                                    <div>
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Compare local shop prices
+                                    </div>
+                                    <div>
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Discover better value
+                                    </div>
+                                    <div>
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Shop with confidence
+                                    </div>
+                                </div>
                             </div>
-
-                            <a asp-page="./ForgotPassword" class="auth-link">
-                                Forgot password?
-                            </a>
-
                         </div>
 
-                        <button id="login-submit"
-                                type="submit"
-                                class="btn btn-primary-custom w-100">
-                            Login
-                        </button>
+                        <div class="col-lg-7 auth-login-main">
+                            <div class="auth-login-content">
 
-                        <div class="text-center mt-4">
-                            <span class="text-secondary">
-                                Don't have an account?
-                            </span>
-                            <a asp-page="./Register"
-                               asp-route-returnUrl="@Model.ReturnUrl"
-                               class="auth-link fw-semibold">
-                                Sign Up
-                            </a>
-                        </div>
+                                <div class="mb-4">
+                                    <span class="auth-form-eyebrow">YOUR ACCOUNT</span>
+                                    <h2 class="auth-title mb-2">Welcome back</h2>
+                                    <p class="auth-description mb-0">
+                                        Sign in to continue exploring approved local market prices.
+                                    </p>
+                                </div>
 
-                        <div class="text-center mt-3">
-                            <a asp-page="./ResendEmailConfirmation" class="auth-secondary-link">
-                                Resend email confirmation
-                            </a>
-                        </div>
+                                <form id="account" method="post" asp-route-returnUrl="@Model.ReturnUrl">
 
-                    </form>
+                                    <div asp-validation-summary="ModelOnly"
+                                         class="text-danger mb-3"
+                                         role="alert"></div>
 
-                    @if (Model.ExternalLogins?.Count > 0)
-                    {
-                        <hr class="my-4" />
+                                    <div class="mb-3">
+                                        <label asp-for="Input.Email" class="form-label">Email Address</label>
+                                        <input asp-for="Input.Email"
+                                               class="form-control"
+                                               autocomplete="username"
+                                               aria-required="true"
+                                               placeholder="Enter your email address" />
+                                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                                    </div>
 
-                        <div class="text-center">
-                            <p class="text-secondary mb-3">Or login using</p>
+                                    <div class="mb-3">
+                                        <label asp-for="Input.Password" class="form-label">Password</label>
+                                        <input asp-for="Input.Password"
+                                               class="form-control"
+                                               autocomplete="current-password"
+                                               aria-required="true"
+                                               placeholder="Enter your password" />
+                                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                                    </div>
 
-                            <form id="external-account"
-                                  asp-page="./ExternalLogin"
-                                  asp-route-returnUrl="@Model.ReturnUrl"
-                                  method="post">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
 
-                                @foreach (var provider in Model.ExternalLogins)
-                                {
-                                    <button type="submit"
-                                            class="btn btn-outline-custom"
-                                            name="provider"
-                                            value="@provider.Name">
-                                        @provider.DisplayName
+                                        <div class="form-check">
+                                            <input class="form-check-input" asp-for="Input.RememberMe" />
+                                            <label class="form-check-label" asp-for="Input.RememberMe">
+                                                Remember me
+                                            </label>
+                                        </div>
+
+                                       
+
+                                    </div>
+
+                                    <button id="login-submit"
+                                            type="submit"
+                                            class="btn btn-primary-custom w-100">
+                                        Sign In
+                                        <i class="bi bi-arrow-right ms-2"></i>
                                     </button>
+
+                                    <div class="text-center mt-4">
+                                        <span class="text-secondary">
+                                            Don't have an account?
+                                        </span>
+                                        <a asp-page="./Register"
+                                           asp-route-returnUrl="@Model.ReturnUrl"
+                                           class="auth-link fw-semibold">
+                                            Create account
+                                        </a>
+                                    </div>
+
+                                    
+
+                                </form>
+
+                                @if (Model.ExternalLogins?.Count > 0)
+                                {
+                                    <hr class="my-4" />
+
+                                    <div class="text-center">
+                                        <p class="text-secondary mb-3">Or sign in using</p>
+
+                                        <form id="external-account"
+                                              asp-page="./ExternalLogin"
+                                              asp-route-returnUrl="@Model.ReturnUrl"
+                                              method="post">
+
+                                            @foreach (var provider in Model.ExternalLogins)
+                                            {
+                                                <button type="submit"
+                                                        class="btn btn-outline-custom"
+                                                        name="provider"
+                                                        value="@provider.Name">
+                                                    @provider.DisplayName
+                                                </button>
+                                            }
+
+                                        </form>
+                                    </div>
                                 }
 
-                            </form>
+                            </div>
                         </div>
-                    }
 
+                    </div>
                 </div>
 
-                <p class="text-center text-secondary small mt-4">
+                <p class="text-center auth-login-tagline mt-4">
                     Compare Prices. Shop Smarter.
                 </p>
 

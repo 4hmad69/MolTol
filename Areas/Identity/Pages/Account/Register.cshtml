@@ -7,118 +7,162 @@
 
 @await Html.PartialAsync("_AuthNavbar")
 
-<section class="auth-section">
+<section class="auth-section auth-login-section">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-5">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-12 col-md-10 col-lg-9">
 
-                <div class="auth-card">
+                <div class="auth-card auth-login-card">
+                    <div class="row g-0">
 
-                    <div class="text-center mb-4">
-                        <h2 class="auth-title mb-2">Create Your Account</h2>
-                        <p class="text-secondary mb-0">
-                            Join MolTol and make smarter shopping decisions.
-                        </p>
-                    </div>
+                        <div class="col-lg-5 auth-login-aside">
+                            <div class="auth-login-aside-content">
 
-                    <form id="registerForm"
-                          asp-route-returnUrl="@Model.ReturnUrl"
-                          method="post">
+                                <div class="auth-brand-mark">
+                                    <i class="bi bi-bag-check-fill"></i>
+                                </div>
 
-                        <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3"
-                             role="alert"></div>
+                                <span class="auth-aside-label">JOIN MOLTOL</span>
 
-                        <div class="mb-3">
-                            <label asp-for="Input.FullName" class="form-label">Full Name</label>
-                            <input asp-for="Input.FullName"
-                                   class="form-control"
-                                   autocomplete="name"
-                                   aria-required="true"
-                                   placeholder="Enter your full name" />
-                            <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                                <h2>Make smarter choices with every shopping trip.</h2>
+
+                                <p>
+                                    Create your account to explore local markets,
+                                    compare grocery prices, and discover better value.
+                                </p>
+
+                                <div class="auth-aside-points">
+                                    <div>
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Compare local shop prices
+                                    </div>
+                                    <div>
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Explore grocery categories
+                                    </div>
+                                    <div>
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Make informed decisions
+                                    </div>
+                                </div>
+
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label asp-for="Input.Email" class="form-label">Email Address</label>
-                            <input asp-for="Input.Email"
-                                   class="form-control"
-                                   autocomplete="username"
-                                   aria-required="true"
-                                   placeholder="Enter your email address" />
-                            <span asp-validation-for="Input.Email" class="text-danger"></span>
-                        </div>
+                        <div class="col-lg-7 auth-login-main">
+                            <div class="auth-login-content">
 
-                        <div class="mb-3">
-                            <label asp-for="Input.Password" class="form-label">Password</label>
-                            <input asp-for="Input.Password"
-                                   class="form-control"
-                                   autocomplete="new-password"
-                                   aria-required="true"
-                                   placeholder="Create a password" />
-                            <span asp-validation-for="Input.Password" class="text-danger"></span>
-                        </div>
+                                <div class="mb-4">
+                                    <span class="auth-form-eyebrow">GET STARTED</span>
+                                    <h2 class="auth-title mb-2">Create your account</h2>
+                                    <p class="auth-description mb-0">
+                                        Join MolTol and make smarter shopping decisions.
+                                    </p>
+                                </div>
 
-                        <div class="mb-4">
-                            <label asp-for="Input.ConfirmPassword" class="form-label">
-                                Confirm Password
-                            </label>
-                            <input asp-for="Input.ConfirmPassword"
-                                   class="form-control"
-                                   autocomplete="new-password"
-                                   aria-required="true"
-                                   placeholder="Re-enter your password" />
-                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-                        </div>
+                                <form id="registerForm"
+                                      asp-route-returnUrl="@Model.ReturnUrl"
+                                      method="post">
 
-                        <button id="registerSubmit"
-                                type="submit"
-                                class="btn btn-primary-custom w-100">
-                            Create Account
-                        </button>
+                                    <div asp-validation-summary="ModelOnly"
+                                         class="text-danger mb-3"
+                                         role="alert"></div>
 
-                        <div class="text-center mt-4">
-                            <span class="text-secondary">
-                                Already have an account?
-                            </span>
-                            <a asp-page="./Login"
-                               asp-route-returnUrl="@Model.ReturnUrl"
-                               class="auth-link fw-semibold">
-                                Login
-                            </a>
-                        </div>
+                                    <div class="mb-3">
+                                        <label asp-for="Input.FullName" class="form-label">Full Name</label>
+                                        <input asp-for="Input.FullName"
+                                               class="form-control"
+                                               autocomplete="name"
+                                               aria-required="true"
+                                               placeholder="Enter your full name" />
+                                        <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                                    </div>
 
-                    </form>
+                                    <div class="mb-3">
+                                        <label asp-for="Input.Email" class="form-label">Email Address</label>
+                                        <input asp-for="Input.Email"
+                                               class="form-control"
+                                               autocomplete="username"
+                                               aria-required="true"
+                                               placeholder="Enter your email address" />
+                                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                                    </div>
 
-                    @if (Model.ExternalLogins?.Count > 0)
-                    {
-                        <hr class="my-4" />
+                                    <div class="mb-3">
+                                        <label asp-for="Input.Password" class="form-label">Password</label>
+                                        <input asp-for="Input.Password"
+                                               class="form-control"
+                                               autocomplete="new-password"
+                                               aria-required="true"
+                                               placeholder="Create a password" />
+                                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                                    </div>
 
-                        <div class="text-center">
-                            <p class="text-secondary mb-3">Or register using</p>
+                                    <div class="mb-4">
+                                        <label asp-for="Input.ConfirmPassword" class="form-label">
+                                            Confirm Password
+                                        </label>
+                                        <input asp-for="Input.ConfirmPassword"
+                                               class="form-control"
+                                               autocomplete="new-password"
+                                               aria-required="true"
+                                               placeholder="Re-enter your password" />
+                                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                                    </div>
 
-                            <form id="external-account"
-                                  asp-page="./ExternalLogin"
-                                  asp-route-returnUrl="@Model.ReturnUrl"
-                                  method="post">
-
-                                @foreach (var provider in Model.ExternalLogins)
-                                {
-                                    <button type="submit"
-                                            class="btn btn-outline-custom"
-                                            name="provider"
-                                            value="@provider.Name">
-                                        @provider.DisplayName
+                                    <button id="registerSubmit"
+                                            type="submit"
+                                            class="btn btn-primary-custom w-100">
+                                        Create Account
+                                        <i class="bi bi-arrow-right ms-2"></i>
                                     </button>
+
+                                    <div class="text-center mt-4">
+                                        <span class="text-secondary">
+                                            Already have an account?
+                                        </span>
+                                        <a asp-page="./Login"
+                                           asp-route-returnUrl="@Model.ReturnUrl"
+                                           class="auth-link fw-semibold">
+                                            Sign In
+                                        </a>
+                                    </div>
+
+                                </form>
+
+                                @if (Model.ExternalLogins?.Count > 0)
+                                {
+                                    <hr class="my-4" />
+
+                                    <div class="text-center">
+                                        <p class="text-secondary mb-3">Or register using</p>
+
+                                        <form id="external-account"
+                                              asp-page="./ExternalLogin"
+                                              asp-route-returnUrl="@Model.ReturnUrl"
+                                              method="post">
+
+                                            @foreach (var provider in Model.ExternalLogins)
+                                            {
+                                                <button type="submit"
+                                                        class="btn btn-outline-custom"
+                                                        name="provider"
+                                                        value="@provider.Name">
+                                                    @provider.DisplayName
+                                                </button>
+                                            }
+
+                                        </form>
+                                    </div>
                                 }
 
-                            </form>
+                            </div>
                         </div>
-                    }
 
+                    </div>
                 </div>
 
-                <p class="text-center text-secondary small mt-4">
+                <p class="text-center auth-login-tagline mt-4">
                     Compare Prices. Shop Smarter.
                 </p>
 
