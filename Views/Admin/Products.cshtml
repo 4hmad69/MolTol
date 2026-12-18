@@ -6,60 +6,74 @@
 
 @await Html.PartialAsync("_AdminNavbar")
 
-<div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-        <div>
-            <h2 class="text-primary fw-bold">Manage Products</h2>
-            <p class="text-secondary mb-0">
-                Manage grocery and household products available on MolTol.
-            </p>
-        </div>
+<main class="admin-management-page">
+    <div class="container">
 
-        <a asp-action="CreateProduct" class="btn btn-primary">
-            Add Product
-        </a>
-    </div>
+        <section class="admin-page-header">
+            <div>
+                <span class="admin-eyebrow">CATALOG MANAGEMENT</span>
+                <h1>Manage Products</h1>
+                <p>Manage grocery and household products available on MolTol.</p>
+            </div>
 
-    @if (TempData["Success"] is not null)
-    {
-        <div class="alert alert-success alert-dismissible fade show">
-            @TempData["Success"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
+            <a asp-action="CreateProduct" class="admin-add-btn">
+                <i class="bi bi-plus-lg"></i>
+                Add Product
+            </a>
+        </section>
 
-    @if (TempData["Error"] is not null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show">
-            @TempData["Error"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
+        @if (TempData["Success"] is not null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body">
+        @if (TempData["Error"] is not null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
 
-            <div class="mb-4">
-                <div class="input-group">
-                    <span class="input-group-text bg-white">
-                        <i class="bi bi-search"></i>
-                    </span>
+        <section class="admin-list-panel">
+
+            <div class="admin-list-heading">
+                <div>
+                    <h2>Product Inventory</h2>
+                    <p>View, search and manage your product catalog.</p>
+                </div>
+
+                <span class="admin-total-badge">
+                    <i class="bi bi-box-seam"></i>
+                    @Model.Count Products
+                </span>
+            </div>
+
+            <div class="admin-list-toolbar">
+                <div class="admin-search-box">
+                    <i class="bi bi-search"></i>
                     <input type="text"
                            id="productSearch"
-                           class="form-control"
-                           placeholder="Search by product name, ID, category, unit or status..."
+                           placeholder="Search by name, ID, category, unit or status..."
                            autocomplete="off" />
+                    <button type="button" id="clearProductSearch" aria-label="Clear search">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
                 </div>
-                <small class="text-secondary" id="productSearchCount">
+
+                <span class="admin-search-count" id="productSearchCount">
                     Showing @Model.Count products
-                </small>
+                </span>
             </div>
 
             <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead class="table-light">
+                <table class="table admin-management-table align-middle">
+                    <thead>
                         <tr>
-                            <th>ID</th>
+                            <th>Product ID</th>
                             <th>Product Name</th>
                             <th>Category ID</th>
                             <th>Unit</th>
@@ -72,8 +86,10 @@
                         @if (Model.Count == 0)
                         {
                             <tr>
-                                <td colspan="6" class="text-center py-4">
-                                    No products found.
+                                <td colspan="6" class="admin-management-empty">
+                                    <i class="bi bi-box-seam"></i>
+                                    <strong>No products available</strong>
+                                    <span>Add your first product to get started.</span>
                                 </td>
                             </tr>
                         }
@@ -82,25 +98,39 @@
                             @foreach (var product in Model)
                             {
                                 <tr data-search="@($"{product.ProductId} {product.Name} {product.CategoryId} {product.Unit} {(product.IsActive ? "Active" : "Inactive")}")">
-                                    <td>@product.ProductId</td>
-                                    <td class="fw-semibold">@product.Name</td>
+                                    <td class="admin-management-id">#@product.ProductId</td>
+
+                                    <td class="admin-management-name">
+                                        @product.Name
+                                    </td>
+
                                     <td>@product.CategoryId</td>
-                                    <td>@product.Unit</td>
+
+                                    <td>
+                                        <span class="admin-unit-label">@product.Unit</span>
+                                    </td>
+
                                     <td>
                                         @if (product.IsActive)
                                         {
-                                            <span class="badge bg-success">Active</span>
+                                            <span class="admin-active-status">
+                                                <span></span> Active
+                                            </span>
                                         }
                                         else
                                         {
-                                            <span class="badge bg-secondary">Inactive</span>
+                                            <span class="admin-inactive-status">
+                                                <span></span> Inactive
+                                            </span>
                                         }
                                     </td>
+
                                     <td>
-                                        <div class="d-flex gap-2 flex-wrap">
+                                        <div class="admin-management-actions">
                                             <a asp-action="EditProduct"
                                                asp-route-id="@product.ProductId"
-                                               class="btn btn-sm btn-outline-primary">
+                                               class="admin-edit-btn">
+                                                <i class="bi bi-pencil"></i>
                                                 Edit
                                             </a>
 
@@ -111,7 +141,8 @@
                                                     <input type="hidden" name="productId" value="@product.ProductId" />
                                                     <input type="hidden" name="isActive" value="false" />
 
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    <button type="submit" class="admin-deactivate-btn">
+                                                        <i class="bi bi-pause-circle"></i>
                                                         Deactivate
                                                     </button>
                                                 </form>
@@ -123,7 +154,8 @@
                                                     <input type="hidden" name="productId" value="@product.ProductId" />
                                                     <input type="hidden" name="isActive" value="true" />
 
-                                                    <button type="submit" class="btn btn-sm btn-outline-success">
+                                                    <button type="submit" class="admin-activate-btn">
+                                                        <i class="bi bi-check-circle"></i>
                                                         Activate
                                                     </button>
                                                 </form>
@@ -134,21 +166,40 @@
                             }
                         }
 
-                        <tr id="noProductResults" style="display: none;">
-                            <td colspan="6" class="text-center text-secondary py-4">
-                                No matching products found.
+                        <tr id="noProductResults" style="display:none;">
+                            <td colspan="6" class="admin-management-empty">
+                                <i class="bi bi-search"></i>
+                                <strong>No matching products found</strong>
+                                <span>Try another product name, ID, category or unit.</span>
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-        </div>
-    </div>
 
-    <a asp-action="Index" class="btn btn-outline-secondary mt-4">
-        Back to Dashboard
-    </a>
-</div>
+        </section>
+
+        <div class="admin-page-back">
+            <a asp-action="Index">
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer admin-footer">
+    <div class="container text-center">
+        <a asp-controller="Admin" asp-action="Index" class="admin-footer-brand">
+            MolTol<span>.</span>
+        </a>
+        <p class="admin-footer-description">MolTol Administration Panel</p>
+        <p class="admin-footer-copyright">
+            &copy; @DateTime.Now.Year MolTol. All Rights Reserved.
+        </p>
+    </div>
+</footer>
 
 @section Scripts {
     <script>
@@ -157,15 +208,15 @@
             const table = document.getElementById("productsTable");
             const searchCount = document.getElementById("productSearchCount");
             const noResults = document.getElementById("noProductResults");
+            const clearButton = document.getElementById("clearProductSearch");
             const rows = table.querySelectorAll("tr[data-search]");
 
-            searchInput.addEventListener("input", function () {
+            function filterProducts() {
                 const searchValue = searchInput.value.trim().toLowerCase();
                 let visibleCount = 0;
 
                 rows.forEach(row => {
-                    const searchText = row.dataset.search.toLowerCase();
-                    const matches = searchText.includes(searchValue);
+                    const matches = row.dataset.search.toLowerCase().includes(searchValue);
 
                     row.style.display = matches ? "" : "none";
 
@@ -179,7 +230,19 @@
 
                 searchCount.textContent =
                     `Showing ${visibleCount} of ${rows.length} products`;
+
+                clearButton.style.display = searchValue ? "flex" : "none";
+            }
+
+            searchInput.addEventListener("input", filterProducts);
+
+            clearButton.addEventListener("click", function () {
+                searchInput.value = "";
+                filterProducts();
+                searchInput.focus();
             });
+
+            filterProducts();
         });
     </script>
 }
