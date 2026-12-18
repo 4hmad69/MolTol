@@ -6,70 +6,89 @@
 
 @await Html.PartialAsync("_AdminNavbar")
 
-<div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-        <div>
-            <h2 class="text-primary fw-bold">Manage Categories</h2>
-            <p class="text-secondary mb-0">Manage grocery and household product categories.</p>
-        </div>
+<main class="admin-management-page">
+    <div class="container">
 
-        <a asp-action="CreateCategory" class="btn btn-primary">
-            Add Category
-        </a>
-    </div>
+        <section class="admin-page-header">
+            <div>
+                <span class="admin-eyebrow">CATALOG MANAGEMENT</span>
+                <h1>Manage Categories</h1>
+                <p>Organize grocery and household products into categories.</p>
+            </div>
 
-    @if (TempData["Success"] is not null)
-    {
-        <div class="alert alert-success alert-dismissible fade show">
-            @TempData["Success"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
+            <a asp-action="CreateCategory" class="admin-add-btn">
+                <i class="bi bi-plus-lg"></i>
+                Add Category
+            </a>
+        </section>
 
-    @if (TempData["Error"] is not null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show">
-            @TempData["Error"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
+        @if (TempData["Success"] is not null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body">
+        @if (TempData["Error"] is not null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
 
-            <div class="mb-4">
-                <div class="input-group">
-                    <span class="input-group-text bg-white">
-                        <i class="bi bi-search"></i>
-                    </span>
+        <section class="admin-list-panel">
+
+            <div class="admin-list-heading">
+                <div>
+                    <h2>Category Directory</h2>
+                    <p>View, search and manage your product categories.</p>
+                </div>
+
+                <span class="admin-total-badge">
+                    <i class="bi bi-grid"></i>
+                    @Model.Count Categories
+                </span>
+            </div>
+
+            <div class="admin-list-toolbar">
+                <div class="admin-search-box">
+                    <i class="bi bi-search"></i>
                     <input type="text"
                            id="categorySearch"
-                           class="form-control"
                            placeholder="Search by category name, ID, description or status..."
                            autocomplete="off" />
+                    <button type="button" id="clearCategorySearch" aria-label="Clear search">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
                 </div>
-                <small class="text-secondary" id="categorySearchCount">
+
+                <span class="admin-search-count" id="categorySearchCount">
                     Showing @Model.Count categories
-                </small>
+                </span>
             </div>
 
             <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead class="table-light">
+                <table class="table admin-management-table admin-category-table align-middle">
+                    <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Name</th>
+                            <th>Category ID</th>
+                            <th>Category Name</th>
                             <th>Description</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
+
                     <tbody id="categoriesTable">
                         @if (Model.Count == 0)
                         {
                             <tr>
-                                <td colspan="5" class="text-center py-4">
-                                    No categories found.
+                                <td colspan="5" class="admin-management-empty">
+                                    <i class="bi bi-grid"></i>
+                                    <strong>No categories available</strong>
+                                    <span>Add your first category to organize products.</span>
                                 </td>
                             </tr>
                         }
@@ -78,24 +97,37 @@
                             @foreach (var category in Model)
                             {
                                 <tr data-search="@($"{category.CategoryId} {category.Name} {category.Description} {(category.IsActive ? "Active" : "Inactive")}")">
-                                    <td>@category.CategoryId</td>
-                                    <td class="fw-semibold">@category.Name</td>
-                                    <td>@(string.IsNullOrWhiteSpace(category.Description) ? "—" : category.Description)</td>
+                                    <td class="admin-management-id">#@category.CategoryId</td>
+
+                                    <td class="admin-management-name">
+                                        @category.Name
+                                    </td>
+
+                                    <td class="admin-category-description">
+                                        @(string.IsNullOrWhiteSpace(category.Description) ? "—" : category.Description)
+                                    </td>
+
                                     <td>
                                         @if (category.IsActive)
                                         {
-                                            <span class="badge bg-success">Active</span>
+                                            <span class="admin-active-status">
+                                                <span></span> Active
+                                            </span>
                                         }
                                         else
                                         {
-                                            <span class="badge bg-secondary">Inactive</span>
+                                            <span class="admin-inactive-status">
+                                                <span></span> Inactive
+                                            </span>
                                         }
                                     </td>
+
                                     <td>
-                                        <div class="d-flex gap-2 flex-wrap">
+                                        <div class="admin-management-actions">
                                             <a asp-action="EditCategory"
                                                asp-route-id="@category.CategoryId"
-                                               class="btn btn-sm btn-outline-primary">
+                                               class="admin-edit-btn">
+                                                <i class="bi bi-pencil"></i>
                                                 Edit
                                             </a>
 
@@ -106,7 +138,8 @@
                                                     <input type="hidden" name="categoryId" value="@category.CategoryId" />
                                                     <input type="hidden" name="isActive" value="false" />
 
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    <button type="submit" class="admin-deactivate-btn">
+                                                        <i class="bi bi-pause-circle"></i>
                                                         Deactivate
                                                     </button>
                                                 </form>
@@ -118,7 +151,8 @@
                                                     <input type="hidden" name="categoryId" value="@category.CategoryId" />
                                                     <input type="hidden" name="isActive" value="true" />
 
-                                                    <button type="submit" class="btn btn-sm btn-outline-success">
+                                                    <button type="submit" class="admin-activate-btn">
+                                                        <i class="bi bi-check-circle"></i>
                                                         Activate
                                                     </button>
                                                 </form>
@@ -129,21 +163,40 @@
                             }
                         }
 
-                        <tr id="noCategoryResults" style="display: none;">
-                            <td colspan="5" class="text-center text-secondary py-4">
-                                No matching categories found.
+                        <tr id="noCategoryResults" style="display:none;">
+                            <td colspan="5" class="admin-management-empty">
+                                <i class="bi bi-search"></i>
+                                <strong>No matching categories found</strong>
+                                <span>Try another category name, ID or description.</span>
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-        </div>
-    </div>
 
-    <a asp-action="Index" class="btn btn-outline-secondary mt-4">
-        Back to Dashboard
-    </a>
-</div>
+        </section>
+
+        <div class="admin-page-back">
+            <a asp-action="Index">
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer admin-footer">
+    <div class="container text-center">
+        <a asp-controller="Admin" asp-action="Index" class="admin-footer-brand">
+            MolTol<span>.</span>
+        </a>
+        <p class="admin-footer-description">MolTol Administration Panel</p>
+        <p class="admin-footer-copyright">
+            &copy; @DateTime.Now.Year MolTol. All Rights Reserved.
+        </p>
+    </div>
+</footer>
 
 @section Scripts {
     <script>
@@ -152,15 +205,15 @@
             const table = document.getElementById("categoriesTable");
             const searchCount = document.getElementById("categorySearchCount");
             const noResults = document.getElementById("noCategoryResults");
+            const clearButton = document.getElementById("clearCategorySearch");
             const rows = table.querySelectorAll("tr[data-search]");
 
-            searchInput.addEventListener("input", function () {
+            function filterCategories() {
                 const searchValue = searchInput.value.trim().toLowerCase();
                 let visibleCount = 0;
 
                 rows.forEach(row => {
-                    const searchText = row.dataset.search.toLowerCase();
-                    const matches = searchText.includes(searchValue);
+                    const matches = row.dataset.search.toLowerCase().includes(searchValue);
 
                     row.style.display = matches ? "" : "none";
 
@@ -174,7 +227,19 @@
 
                 searchCount.textContent =
                     `Showing ${visibleCount} of ${rows.length} categories`;
+
+                clearButton.style.display = searchValue ? "flex" : "none";
+            }
+
+            searchInput.addEventListener("input", filterCategories);
+
+            clearButton.addEventListener("click", function () {
+                searchInput.value = "";
+                filterCategories();
+                searchInput.focus();
             });
+
+            filterCategories();
         });
     </script>
 }
