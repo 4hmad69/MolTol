@@ -162,13 +162,17 @@
             </div>
         </section>
 
-        <section class="admin-section" id="reports-table">
-            <div class="admin-table-panel">
-                <div class="admin-table-heading">
-                    <div>
+        <section class="admin-section admin-review-section" id="reports-table">
+            <div class="admin-table-panel admin-review-panel">
+                <div class="admin-review-heading">
+                    <div class="admin-review-heading-icon">
+                        <i class="bi bi-receipt"></i>
+                    </div>
+
+                    <div class="admin-table-heading-content">
                         <span class="admin-eyebrow">USER SUBMISSIONS</span>
                         <h2>Pending Price Reports</h2>
-                        <p>Review and moderate submitted product prices.</p>
+                        <p>Review product prices submitted by MolTol users.</p>
                     </div>
 
                     <span class="admin-count-badge pending-count">
@@ -176,25 +180,27 @@
                     </span>
                 </div>
 
+                <div class="admin-review-feedback" role="status" aria-live="polite"></div>
+
                 <div class="table-responsive">
-                    <table class="table admin-data-table align-middle">
+                    <table class="table admin-data-table admin-review-table admin-price-review-table align-middle">
                         <thead>
                             <tr>
                                 <th>Report ID</th>
                                 <th>Product ID</th>
                                 <th>Shop ID</th>
                                 <th>User ID</th>
-                                <th>Price</th>
+                                <th>Submitted Price</th>
                                 <th>Report Date</th>
                                 <th>Status</th>
-                                <th>Actions</th>
+                                <th>Review</th>
                             </tr>
                         </thead>
                         <tbody>
                             @if (Model.PendingPriceReports.Count == 0)
                             {
                                 <tr>
-                                    <td colspan="8" class="admin-empty-state">
+                                    <td colspan="8" class="admin-review-empty">
                                         <i class="bi bi-check-circle"></i>
                                         <strong>All caught up!</strong>
                                         <span>There are no pending price reports.</span>
@@ -209,10 +215,12 @@
                                         <td class="admin-record-id">#@report.ReportId</td>
                                         <td>@report.ProductId</td>
                                         <td>@report.ShopId</td>
-                                        <td>@report.UserId</td>
+                                        <td><span class="admin-review-user-id" title="@report.UserId">@report.UserId</span></td>
                                         <td class="admin-price">Rs. @report.Price.ToString("N2")</td>
-                                        <td>@report.ReportDate.ToString("dd MMM yyyy")</td>
-                                        <td><span class="admin-status-pending">@report.Status</span></td>
+                                        <td class="admin-review-date">@report.ReportDate.ToString("dd MMM yyyy")</td>
+                                        <td>
+                                            <span class="admin-status-pending">@report.Status</span>
+                                        </td>
                                         <td>
                                             <div class="admin-review-actions">
                                                 <form method="post"
@@ -221,7 +229,10 @@
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="reportId" value="@report.ReportId" />
                                                     <input type="hidden" name="status" value="Approved" />
-                                                    <button type="submit" class="admin-approve-btn">Approve</button>
+                                                    <button type="submit" class="admin-approve-btn">
+                                                        <i class="bi bi-check-lg"></i>
+                                                        Approve
+                                                    </button>
                                                 </form>
 
                                                 <form method="post"
@@ -230,7 +241,10 @@
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="reportId" value="@report.ReportId" />
                                                     <input type="hidden" name="status" value="Rejected" />
-                                                    <button type="submit" class="admin-reject-btn">Reject</button>
+                                                    <button type="submit" class="admin-reject-btn">
+                                                        <i class="bi bi-x-lg"></i>
+                                                        Reject
+                                                    </button>
                                                 </form>
                                             </div>
                                         </td>
@@ -243,13 +257,17 @@
             </div>
         </section>
 
-        <section class="admin-section" id="shop-suggestions">
-            <div class="admin-table-panel">
-                <div class="admin-table-heading">
-                    <div>
+        <section class="admin-section admin-review-section" id="shop-suggestions">
+            <div class="admin-table-panel admin-review-panel">
+                <div class="admin-review-heading">
+                    <div class="admin-review-heading-icon shop-review-icon">
+                        <i class="bi bi-shop"></i>
+                    </div>
+
+                    <div class="admin-table-heading-content">
                         <span class="admin-eyebrow">COMMUNITY SUBMISSIONS</span>
                         <h2>Pending Shop Suggestions</h2>
-                        <p>Review shops suggested by MolTol users.</p>
+                        <p>Review new shops suggested by MolTol users.</p>
                     </div>
 
                     <span class="admin-count-badge pending-count">
@@ -257,24 +275,26 @@
                     </span>
                 </div>
 
+                <div class="admin-review-feedback" role="status" aria-live="polite"></div>
+
                 <div class="table-responsive">
-                    <table class="table admin-data-table align-middle">
+                    <table class="table admin-data-table admin-review-table shop-review-table align-middle">
                         <thead>
                             <tr>
                                 <th>Shop ID</th>
                                 <th>Shop Name</th>
                                 <th>Area ID</th>
                                 <th>Suggested By</th>
-                                <th>Date</th>
+                                <th>Submission Date</th>
                                 <th>Status</th>
-                                <th>Actions</th>
+                                <th>Review</th>
                             </tr>
                         </thead>
                         <tbody>
                             @if (Model.PendingShops.Count == 0)
                             {
                                 <tr>
-                                    <td colspan="7" class="admin-empty-state">
+                                    <td colspan="7" class="admin-review-empty">
                                         <i class="bi bi-check-circle"></i>
                                         <strong>No pending suggestions</strong>
                                         <span>There are no shop suggestions waiting for review.</span>
@@ -289,9 +309,11 @@
                                         <td class="admin-record-id">#@shop.ShopId</td>
                                         <td class="admin-shop-name">@shop.Name</td>
                                         <td>@shop.AreaId</td>
-                                        <td>@shop.SuggestedByUserId</td>
-                                        <td>@shop.CreatedAt.ToString("dd MMM yyyy")</td>
-                                        <td><span class="admin-status-pending">@shop.Status</span></td>
+                                        <td><span class="admin-review-user-id" title="@shop.SuggestedByUserId">@shop.SuggestedByUserId</span></td>
+                                        <td class="admin-review-date">@shop.CreatedAt.ToString("dd MMM yyyy")</td>
+                                        <td>
+                                            <span class="admin-status-pending">@shop.Status</span>
+                                        </td>
                                         <td>
                                             <div class="admin-review-actions">
                                                 <form method="post"
@@ -300,7 +322,10 @@
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="shopId" value="@shop.ShopId" />
                                                     <input type="hidden" name="status" value="Approved" />
-                                                    <button type="submit" class="admin-approve-btn">Approve</button>
+                                                    <button type="submit" class="admin-approve-btn">
+                                                        <i class="bi bi-check-lg"></i>
+                                                        Approve
+                                                    </button>
                                                 </form>
 
                                                 <form method="post"
@@ -309,7 +334,10 @@
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="shopId" value="@shop.ShopId" />
                                                     <input type="hidden" name="status" value="Rejected" />
-                                                    <button type="submit" class="admin-reject-btn">Reject</button>
+                                                    <button type="submit" class="admin-reject-btn">
+                                                        <i class="bi bi-x-lg"></i>
+                                                        Reject
+                                                    </button>
                                                 </form>
                                             </div>
                                         </td>
@@ -352,8 +380,17 @@
 
             event.preventDefault();
 
-            const buttons = form.closest("tr").querySelectorAll("button");
-            buttons.forEach(button => button.disabled = true);
+            const panel = form.closest(".admin-review-panel");
+            const row = form.closest("tr");
+            const feedback = panel.querySelector(".admin-review-feedback");
+            const buttons = row.querySelectorAll("button");
+
+            buttons.forEach(button => {
+                button.disabled = true;
+            });
+
+            feedback.className = "admin-review-feedback";
+            feedback.textContent = "";
 
             try {
                 const formData = new FormData(form);
@@ -375,43 +412,59 @@
                     throw new Error(result.message || "Unable to update record.");
                 }
 
-                const row = form.closest("tr");
-                const table = form.closest(".admin-table-panel");
-
                 row.remove();
 
-                const countBadge = table.querySelector(".pending-count");
+                const countBadge = panel.querySelector(".pending-count");
                 const currentCount = parseInt(countBadge.textContent) || 0;
                 const newCount = Math.max(0, currentCount - 1);
 
                 countBadge.textContent = `${newCount} Pending`;
 
-                if (table.closest("#reports-table")) {
+                if (panel.closest("#reports-table")) {
                     const pendingStat = document.getElementById("pendingReportsCount");
                     const currentPending = parseInt(pendingStat.textContent) || 0;
+
                     pendingStat.textContent = Math.max(0, currentPending - 1);
                 }
 
-                const tbody = table.querySelector("tbody");
+                const tbody = panel.querySelector("tbody");
 
                 if (tbody.querySelectorAll("tr").length === 0) {
                     const emptyRow = document.createElement("tr");
                     const emptyCell = document.createElement("td");
+                    const isPriceReport = panel.closest("#reports-table") !== null;
 
-                    emptyCell.colSpan = table.closest("#reports-table") ? 8 : 7;
-                    emptyCell.className = "admin-empty-state";
-                    emptyCell.textContent = table.closest("#reports-table")
-                        ? "No pending price reports."
-                        : "No pending shop suggestions.";
+                    emptyCell.colSpan = isPriceReport ? 8 : 7;
+                    emptyCell.className = "admin-review-empty";
 
+                    const icon = document.createElement("i");
+                    icon.className = "bi bi-check-circle";
+
+                    const heading = document.createElement("strong");
+                    heading.textContent = isPriceReport
+                        ? "All caught up!"
+                        : "No pending suggestions";
+
+                    const description = document.createElement("span");
+                    description.textContent = isPriceReport
+                        ? "There are no pending price reports."
+                        : "There are no shop suggestions waiting for review.";
+
+                    emptyCell.append(icon, heading, description);
                     emptyRow.appendChild(emptyCell);
                     tbody.appendChild(emptyRow);
                 }
 
-                alert(result.message);
+                feedback.textContent = result.message || "Record updated successfully.";
+                feedback.classList.add("is-success");
+
             } catch (error) {
-                alert(error.message);
-                buttons.forEach(button => button.disabled = false);
+                feedback.textContent = error.message;
+                feedback.classList.add("is-error");
+
+                buttons.forEach(button => {
+                    button.disabled = false;
+                });
             }
         });
     </script>
