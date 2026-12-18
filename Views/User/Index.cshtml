@@ -2,483 +2,409 @@
 
 @{
     ViewData["Title"] = "User Dashboard";
+    var rejectedReports = Math.Max(0, Model.TotalReports - Model.ApprovedReports - Model.PendingReports);
+    var currentReportStatus = Model.ReportStatus ?? "All";
+    var currentShopStatus = ViewBag.ShopStatus?.ToString() ?? "All";
 }
 
 @await Html.PartialAsync("_UserNavbar")
 
-<section class="dashboard-header">
-    <div class="container">
-        <h2 class="dashboard-title">
-            Welcome Back, @(User.FindFirst("FullName")?.Value ?? User.Identity?.Name)!
-        </h2>
-
-        <p class="text-secondary mb-0">
-            Manage your price contributions and explore MolTol.
-        </p>
-    </div>
-</section>
-
-<section class="section-padding">
-    <div class="container">
-
-        <h4 class="fw-bold mb-4 text-primary">Your Overview</h4>
-
-        <div class="row g-4">
-            <div class="col-12 col-md-4">
-                <div class="stat-card">
-                    <i class="bi bi-file-earmark-text dashboard-icon"></i>
-                    <div class="stat-number mt-3">@Model.TotalReports</div>
-                    <div class="stat-label">Total Price Reports</div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-4">
-                <div class="stat-card">
-                    <i class="bi bi-check-circle dashboard-icon"></i>
-                    <div class="stat-number mt-3">@Model.ApprovedReports</div>
-                    <div class="stat-label">Approved Reports</div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-4">
-                <div class="stat-card">
-                    <i class="bi bi-clock-history dashboard-icon"></i>
-                    <div class="stat-number mt-3">@Model.PendingReports</div>
-                    <div class="stat-label">Pending Reports</div>
-                </div>
-            </div>
+<div class="user-dashboard-page">
+    <section class="user-dashboard-header">
+        <div class="container">
+            <h2 class="dashboard-title">
+                Welcome Back, @(User.FindFirst("FullName")?.Value ?? User.Identity?.Name)!
+            </h2>
+            <p class="mb-0">Manage your price contributions and explore MolTol.</p>
         </div>
+    </section>
 
-        <h4 class="fw-bold mt-5 mb-4 text-primary">Quick Actions</h4>
-
-        <div class="row g-4">
-            <div class="col-md-6">
-                <div class="custom-card" id="report-price">
-                    <div class="category-icon">
-                        <i class="bi bi-tag"></i>
-                    </div>
-
-                    <h5 class="fw-bold">Report a Product Price</h5>
-
-                    <p class="text-secondary">
-                        Help the community by sharing the latest
-                        grocery prices from your local market.
-                    </p>
-
-                    <a href="#report-price-form" class="btn btn-primary-custom">
-                        Report Price
-                    </a>
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                <div class="custom-card" id="shop-suggestion">
-                    <div class="category-icon">
-                        <i class="bi bi-shop"></i>
-                    </div>
-
-                    <h5 class="fw-bold">Suggest a Missing Shop</h5>
-
-                    <p class="text-secondary">
-                        Help expand MolTol's market coverage
-                        by suggesting a local grocery shop.
-                    </p>
-
-                    <a href="#shop-suggestion-form" class="btn btn-outline-custom">
-                        Suggest Shop
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="custom-card mt-4" id="report-price-form">
-            <h5 class="fw-bold text-primary mb-3">
-                <i class="bi bi-tag me-2"></i>
-                Price Report Form
-            </h5>
-
-            <form id="priceReportForm">
-                @Html.AntiForgeryToken()
-
+    <main class="user-dashboard-main">
+        <div class="container">
+            <section class="user-dashboard-stats">
+                <h4 class="user-dashboard-section-title">Your Overview</h4>
                 <div class="row g-3">
-                    <div class="col-md-6">
-                        <label for="productId" class="form-label">Product Name</label>
-
-                        <select id="productId" name="productId" class="form-select" required>
-                            <option value="">Select product</option>
-                            @foreach (var product in Model.Products)
-                            {
-                                <option value="@product.ProductId">
-                                    @product.Name (@product.Unit)
-                                </option>
-                            }
-                        </select>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <i class="bi bi-file-earmark-text dashboard-icon"></i>
+                            <div class="stat-number">@Model.TotalReports</div>
+                            <div class="stat-label">Total Reports</div>
+                        </div>
                     </div>
-
-                    <div class="col-md-6">
-                        <label for="shopId" class="form-label">Shop Name</label>
-
-                        <select id="shopId" name="shopId" class="form-select" required>
-                            <option value="">Select approved shop</option>
-                            @foreach (var shop in Model.Shops)
-                            {
-                                <option value="@shop.ShopId">@shop.Name</option>
-                            }
-                        </select>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <i class="bi bi-check-circle dashboard-icon"></i>
+                            <div class="stat-number">@Model.ApprovedReports</div>
+                            <div class="stat-label">Approved</div>
+                        </div>
                     </div>
-
-                    <div class="col-md-6">
-                        <label for="reportPrice" class="form-label">Price (PKR)</label>
-
-                        <input type="number"
-                               id="reportPrice"
-                               name="price"
-                               class="form-control"
-                               min="0.01"
-                               step="0.01"
-                               placeholder="Enter product price"
-                               required />
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <i class="bi bi-clock-history dashboard-icon"></i>
+                            <div class="stat-number">@Model.PendingReports</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
                     </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <i class="bi bi-x-circle dashboard-icon"></i>
+                            <div class="stat-number">@rejectedReports</div>
+                            <div class="stat-label">Rejected</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                    <div class="col-12">
-                        <button type="button" id="submitPriceReport"
-                                class="btn btn-primary-custom">
-                            Submit Price Report
+            <section class="user-dashboard-workspace mt-5">
+                <ul class="nav nav-tabs user-dashboard-tabs" id="dashboardTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="price-tab" data-bs-toggle="tab"
+                                data-bs-target="#price-pane" type="button" role="tab"
+                                aria-controls="price-pane" aria-selected="true">
+                            <i class="bi bi-tag me-2"></i>Report Price
                         </button>
-                    </div>
-                </div>
-            </form>
-
-            <div id="priceReportMessage" class="mt-3" role="alert"></div>
-        </div>
-
-        <div class="custom-card mt-4" id="shop-suggestion-form">
-            <h5 class="fw-bold text-primary mb-3">
-                <i class="bi bi-shop me-2"></i>
-                Suggest a Local Shop
-            </h5>
-
-            <form id="shopSuggestionForm">
-                @Html.AntiForgeryToken()
-
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label for="shopName" class="form-label">Shop Name</label>
-
-                        <input type="text"
-                               id="shopName"
-                               name="shopName"
-                               class="form-control"
-                               maxlength="150"
-                               placeholder="Enter shop name"
-                               required />
-                    </div>
-
-                    <div class="col-md-6">
-                        <label for="suggestedAreaId" class="form-label">Area</label>
-
-                        <select id="suggestedAreaId"
-                                name="areaId"
-                                class="form-select"
-                                required>
-                            <option value="">Select area</option>
-
-                            @foreach (var area in Model.Areas)
-                            {
-                                <option value="@area.AreaId">@area.Name</option>
-                            }
-                        </select>
-                    </div>
-
-                    <div class="col-12">
-                        <button type="button"
-                                id="submitShopSuggestion"
-                                class="btn btn-primary-custom">
-                            Submit Shop Suggestion
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="shop-tab" data-bs-toggle="tab"
+                                data-bs-target="#shop-pane" type="button" role="tab"
+                                aria-controls="shop-pane" aria-selected="false">
+                            <i class="bi bi-shop me-2"></i>Suggest Shop
                         </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="history-tab" data-bs-toggle="tab"
+                                data-bs-target="#history-pane" type="button" role="tab"
+                                aria-controls="history-pane" aria-selected="false">
+                            <i class="bi bi-clock-history me-2"></i>History
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content user-dashboard-tab-content" id="dashboardTabContent">
+                    <div class="tab-pane fade show active" id="price-pane" role="tabpanel"
+                         aria-labelledby="price-tab" tabindex="0">
+                        <section class="user-dashboard-panel" id="report-price-form">
+                            <h5 class="user-dashboard-panel-title"><i class="bi bi-tag"></i>Price Report Form</h5>
+                            <form id="priceReportForm">
+                                @Html.AntiForgeryToken()
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="productSearch" class="form-label">Search Product</label>
+                                        <input type="search" id="productSearch" class="form-control mb-2"
+                                               placeholder="Type a product name..." autocomplete="off" />
+                                        <label for="productId" class="form-label">Product Name</label>
+                                        <select id="productId" name="productId" class="form-select" required>
+                                            <option value="">Select product</option>
+                                            @foreach (var product in Model.Products)
+                                            {
+                                                <option value="@product.ProductId">@product.Name (@product.Unit)</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="shopId" class="form-label">Shop Name</label>
+                                        <select id="shopId" name="shopId" class="form-select" required>
+                                            <option value="">Select approved shop</option>
+                                            @foreach (var shop in Model.Shops)
+                                            {
+                                                <option value="@shop.ShopId">@shop.Name — @(Model.Areas.FirstOrDefault(a => a.AreaId == shop.AreaId)?.Name ?? "Area unavailable")</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="reportPrice" class="form-label">Price (PKR)</label>
+                                        <input type="number" id="reportPrice" name="price" class="form-control"
+                                               min="0.01" step="0.01" placeholder="Enter product price" required />
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" id="submitPriceReport" class="btn btn-primary-custom">
+                                            Submit Price Report
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div id="priceReportMessage" class="user-dashboard-message mt-3" role="alert"></div>
+                        </section>
+
                     </div>
-                </div>
-            </form>
+                    <div class="tab-pane fade" id="shop-pane" role="tabpanel"
+                         aria-labelledby="shop-tab" tabindex="0">
+                        <section class="user-dashboard-panel" id="shop-suggestion-form">
+                            <h5 class="user-dashboard-panel-title"><i class="bi bi-shop"></i>Suggest a Local Shop</h5>
+                            <form id="shopSuggestionForm">
+                                @Html.AntiForgeryToken()
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="shopName" class="form-label">Shop Name</label>
+                                        <input type="text" id="shopName" name="shopName" class="form-control"
+                                               maxlength="150" placeholder="Enter shop name" required />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="suggestedAreaId" class="form-label">Area</label>
+                                        <select id="suggestedAreaId" name="areaId" class="form-select" required>
+                                            <option value="">Select area</option>
+                                            @foreach (var area in Model.Areas)
+                                            {
+                                                <option value="@area.AreaId">@area.Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" id="submitShopSuggestion" class="btn btn-primary-custom">
+                                            Submit Shop Suggestion
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div id="shopSuggestionMessage" class="user-dashboard-message mt-3" role="alert"></div>
+                        </section>
 
-            <div id="shopSuggestionMessage" class="mt-3" role="alert"></div>
-        </div>
-
-        <div class="custom-card mt-5" id="history">
-            <h4 class="fw-bold text-primary mb-4">My Report History</h4>
-
-            <form method="get" asp-controller="User" asp-action="Index" class="mb-3">
-                <label for="status" class="form-label">Filter by status</label>
-
-                <div class="d-flex gap-2">
-                    <select id="status" name="status" class="form-select">
-                        <option value="All" selected="@(Model.ReportStatus == "All")">All statuses</option>
-                        <option value="Pending" selected="@(Model.ReportStatus == "Pending")">Pending</option>
-                        <option value="Approved" selected="@(Model.ReportStatus == "Approved")">Approved</option>
-                        <option value="Rejected" selected="@(Model.ReportStatus == "Rejected")">Rejected</option>
-                    </select>
-
-                    <button type="submit" class="btn btn-primary-custom">Filter</button>
-                    <a asp-controller="User" asp-action="Index" class="btn btn-outline-custom">Clear</a>
-                </div>
-            </form>
-
-            <div class="table-responsive">
-                <table class="table align-middle">
-                    <thead>
-                        <tr>
-                            <th>Product</th>
-                            <th>Shop</th>
-                            <th>Reported Price</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @if (Model.ReportHistory.Any())
-                        {
-                            @foreach (var report in Model.ReportHistory)
-                            {
-                                <tr>
-                                    <td>@report.ProductName</td>
-                                    <td>@report.ShopName</td>
-                                    <td>Rs. @report.Price.ToString("N2")</td>
-                                    <td>@report.ReportDate.ToString("dd MMM yyyy")</td>
-                                    <td>
-                                        @if (report.Status == "Approved")
+                    </div>
+                    <div class="tab-pane fade" id="history-pane" role="tabpanel"
+                         aria-labelledby="history-tab" tabindex="0">
+                        <div id="history"></div>
+                        <section class="user-dashboard-panel">
+                            <h4 class="user-dashboard-panel-title"><i class="bi bi-clock-history"></i>My Report History</h4>
+                            <form method="get" action="@Url.Action("Index", "User")#history" class="user-dashboard-filter mb-3">
+                                <input type="hidden" name="shopStatus" value="@currentShopStatus" />
+                                <label for="status" class="form-label">Filter price reports</label>
+                                <div class="d-flex gap-2">
+                                    <select id="status" name="status" class="form-select">
+                                        <option value="All" selected="@(currentReportStatus == "All")">All statuses</option>
+                                        <option value="Pending" selected="@(currentReportStatus == "Pending")">Pending</option>
+                                        <option value="Approved" selected="@(currentReportStatus == "Approved")">Approved</option>
+                                        <option value="Rejected" selected="@(currentReportStatus == "Rejected")">Rejected</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary-custom">Apply</button>
+                                    <a href="@Url.Action("Index", "User", new { status = "All", shopStatus = currentShopStatus })#history"
+                                       class="btn btn-outline-custom">Clear</a>
+                                </div>
+                            </form>
+                            <div class="table-responsive">
+                                <table class="table align-middle user-dashboard-table">
+                                    <thead>
+                                        <tr><th>Product</th><th>Shop</th><th>Reported Price</th><th>Date</th><th>Status</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.ReportHistory.Any())
                                         {
-                                            <span class="badge status-approved">Approved</span>
-                                        }
-                                        else if (report.Status == "Pending")
-                                        {
-                                            <span class="badge status-pending">Pending</span>
+                                            @foreach (var report in Model.ReportHistory)
+                                            {
+                                                <tr>
+                                                    <td>@report.ProductName</td>
+                                                    <td>@report.ShopName</td>
+                                                    <td>Rs. @report.Price.ToString("N2")</td>
+                                                    <td>@report.ReportDate.ToString("dd MMM yyyy")</td>
+                                                    <td>
+                                                        @if (report.Status == "Approved")
+                                                        {
+                                                            <span class="badge status-approved">Approved</span>
+                                                        }
+                                                        else if (report.Status == "Pending")
+                                                        {
+                                                            <span class="badge status-pending">Pending</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="badge status-rejected">@report.Status</span>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
                                         }
                                         else
                                         {
-                                            <span class="badge bg-danger">@report.Status</span>
-                                        }
-                                    </td>
-                                </tr>
-                            }
-                        }
-                        else
-                        {
-                            <tr>
-                                <td colspan="5" class="text-center text-secondary">
-                                    @(Model.ReportStatus == "All"
-                                                                    ? "You haven't submitted any price reports yet."
-                                                                    : $"No {Model.ReportStatus.ToLower()} reports found.")
-                            </td>
-                        </tr>
-                                                }
-                    </tbody>
-                </table>
-            </div>
-        </div>
+                                            <tr>
+                                                <td colspan="4" class="text-center text-secondary py-4">
+                                                    @(Model.ReportStatus == "All"
+                                                                                                    ? "You haven't submitted any price reports yet."
+                                                                                                    : $"No {Model.ReportStatus.ToLower()} reports found.")
+                                            </td>
+                                        </tr>
+                                                                                }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
 
-        <div class="custom-card mt-4" id="shop-history">
-            <h4 class="fw-bold text-primary mb-4">My Shop Suggestions</h4>
-
-            <form method="get" asp-controller="User" asp-action="Index" class="mb-3">
-                <label for="shopStatus" class="form-label">Filter by status</label>
-
-                <div class="d-flex gap-2">
-                    <select id="shopStatus" name="shopStatus" class="form-select">
-                        <option value="All" selected="@(ViewBag.ShopStatus?.ToString() == "All")">All statuses</option>
-                        <option value="Pending" selected="@(ViewBag.ShopStatus?.ToString() == "Pending")">Pending</option>
-                        <option value="Approved" selected="@(ViewBag.ShopStatus?.ToString() == "Approved")">Approved</option>
-                        <option value="Rejected" selected="@(ViewBag.ShopStatus?.ToString() == "Rejected")">Rejected</option>
-                    </select>
-
-                    <button type="submit" class="btn btn-primary-custom">Filter</button>
-                    <a asp-controller="User" asp-action="Index" class="btn btn-outline-custom">Clear</a>
-                </div>
-            </form>
-
-            <div class="table-responsive">
-                <table class="table align-middle">
-                    <thead>
-                        <tr>
-                            <th>Shop ID</th>
-                            <th>Shop Name</th>
-                            <th>Area ID</th>
-                            <th>Submission Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @if (Model.ShopSuggestions.Any())
-                        {
-                            @foreach (var shop in Model.ShopSuggestions)
-                            {
-                                <tr>
-                                    <td>@shop.ShopId</td>
-                                    <td class="fw-semibold">@shop.Name</td>
-                                    <td>@shop.AreaId</td>
-                                    <td>@shop.CreatedAt.ToString("dd MMM yyyy")</td>
-                                    <td>
-                                        @if (shop.Status == "Approved")
+                        <div id="shop-history"></div>
+                        <section class="user-dashboard-panel">
+                            <h4 class="user-dashboard-panel-title"><i class="bi bi-shop-window"></i>My Shop Suggestions</h4>
+                            <form method="get" action="@Url.Action("Index", "User")#shop-history" class="user-dashboard-filter mb-3">
+                                <input type="hidden" name="status" value="@currentReportStatus" />
+                                <label for="shopStatus" class="form-label">Filter shop suggestions</label>
+                                <div class="d-flex gap-2">
+                                    <select id="shopStatus" name="shopStatus" class="form-select">
+                                        <option value="All" selected="@(currentShopStatus == "All")">All statuses</option>
+                                        <option value="Pending" selected="@(currentShopStatus == "Pending")">Pending</option>
+                                        <option value="Approved" selected="@(currentShopStatus == "Approved")">Approved</option>
+                                        <option value="Rejected" selected="@(currentShopStatus == "Rejected")">Rejected</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary-custom">Apply</button>
+                                    <a href="@Url.Action("Index", "User", new { status = currentReportStatus, shopStatus = "All" })#shop-history"
+                                       class="btn btn-outline-custom">Clear</a>
+                                </div>
+                            </form>
+                            <div class="table-responsive">
+                                <table class="table align-middle user-dashboard-table">
+                                    <thead>
+                                        <tr><th>Shop Name</th><th>Area</th><th>Submission Date</th><th>Status</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.ShopSuggestions.Any())
                                         {
-                                            <span class="badge status-approved">Approved</span>
-                                        }
-                                        else if (shop.Status == "Pending")
-                                        {
-                                            <span class="badge status-pending">Pending</span>
-                                        }
-                                        else if (shop.Status == "Rejected")
-                                        {
-                                            <span class="badge bg-danger">Rejected</span>
+                                            @foreach (var shop in Model.ShopSuggestions)
+                                            {
+                                                <tr>
+                                                    <td class="fw-semibold">@shop.Name</td>
+                                                    <td>@(Model.Areas.FirstOrDefault(a => a.AreaId == shop.AreaId)?.Name ?? "Area unavailable")</td>
+                                                    <td>@shop.CreatedAt.ToString("dd MMM yyyy")</td>
+                                                    <td>
+                                                        @if (shop.Status == "Approved")
+                                                        {
+                                                            <span class="badge status-approved">Approved</span>
+                                                        }
+                                                        else if (shop.Status == "Pending")
+                                                        {
+                                                            <span class="badge status-pending">Pending</span>
+                                                        }
+                                                        else if (shop.Status == "Rejected")
+                                                        {
+                                                            <span class="badge status-rejected">Rejected</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="badge bg-secondary">@shop.Status</span>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
                                         }
                                         else
                                         {
-                                            <span class="badge bg-secondary">@shop.Status</span>
-                                        }
-                                    </td>
-                                </tr>
-                            }
-                        }
-                        else
-                        {
-                            <tr>
-                                <td colspan="5" class="text-center text-secondary py-4">
-                                    @(ViewBag.ShopStatus?.ToString() == "All"
-                                                                    ? "You haven't suggested any shops yet."
-                                                                    : $"No {ViewBag.ShopStatus?.ToString().ToLower()} shop suggestions found.")
-                            </td>
-                        </tr>
-                                                }
-                    </tbody>
-                </table>
-            </div>
+                                            <tr>
+                                                <td colspan="4" class="text-center text-secondary py-4">
+                                                    @(ViewBag.ShopStatus?.ToString() == "All"
+                                                                                                    ? "You haven't suggested any shops yet."
+                                                                                                    : $"No {ViewBag.ShopStatus?.ToString().ToLower()} shop suggestions found.")
+                                            </td>
+                                        </tr>
+                                                                                }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
         </div>
-
-    </div>
-</section>
-
-<footer class="footer">
-    <div class="container text-center">
-        <h5 class="fw-bold">
-            MolTol<span class="brand-dot">.</span>
-        </h5>
-
-        <p class="small">
-            Together, making local market prices more transparent.
-        </p>
-
-        <p class="small mt-3">
-            &copy; @DateTime.Now.Year MolTol. All Rights Reserved.
-        </p>
-    </div>
-</footer>
+    </main>
+</div>
 
 @section Scripts {
     <script>
-        const priceReportForm = document.getElementById("priceReportForm");
-        const submitPriceReport = document.getElementById("submitPriceReport");
-        const priceReportMessage = document.getElementById("priceReportMessage");
+        document.addEventListener("DOMContentLoaded", function () {
+            const priceForm = document.getElementById("priceReportForm");
+            const shopForm = document.getElementById("shopSuggestionForm");
+            const productSearch = document.getElementById("productSearch");
+            const productSelect = document.getElementById("productId");
 
-        submitPriceReport.addEventListener("click", async () => {
-            if (!priceReportForm.reportValidity()) {
-                return;
-            }
+            async function submitForm(form, buttonId, messageId, url, buttonText) {
+                const button = document.getElementById(buttonId);
+                const message = document.getElementById(messageId);
+                const tokenInput = form.querySelector('input[name="__RequestVerificationToken"]');
 
-            const token = priceReportForm.querySelector(
-                'input[name="__RequestVerificationToken"]'
-            ).value;
-
-            const formData = new FormData(priceReportForm);
-
-            submitPriceReport.disabled = true;
-            submitPriceReport.textContent = "Submitting...";
-            priceReportMessage.textContent = "";
-
-            try {
-                const response = await fetch(
-                    '@Url.Action("SubmitPriceReport", "User")',
-                    {
-                        method: "POST",
-                        headers: {
-                            "RequestVerificationToken": token
-                        },
-                        body: formData
+                if (!button || !message || !tokenInput) {
+                    if (message) {
+                        message.textContent = "The form could not be initialized. Refresh the page and try again.";
+                        message.classList.add("alert", "alert-danger");
                     }
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.message || "Unable to submit report.");
+                    return;
                 }
 
-                priceReportMessage.className = "alert alert-success mt-3";
-                priceReportMessage.textContent = result.message;
+                button.disabled = true;
+                button.textContent = "Submitting...";
+                message.textContent = "";
+                message.className = "user-dashboard-message mt-3";
 
-                priceReportForm.reset();
-
-                setTimeout(() => {
-                    window.location.reload();
-                }, 1200);
-            } catch (error) {
-                priceReportMessage.className = "alert alert-danger mt-3";
-                priceReportMessage.textContent = error.message;
-            } finally {
-                submitPriceReport.disabled = false;
-                submitPriceReport.textContent = "Submit Price Report";
-            }
-        });
-
-        const shopSuggestionForm = document.getElementById("shopSuggestionForm");
-        const submitShopSuggestion = document.getElementById("submitShopSuggestion");
-        const shopSuggestionMessage = document.getElementById("shopSuggestionMessage");
-
-        submitShopSuggestion.addEventListener("click", async () => {
-            if (!shopSuggestionForm.reportValidity()) {
-                return;
-            }
-
-            const token = shopSuggestionForm.querySelector(
-                'input[name="__RequestVerificationToken"]'
-            ).value;
-
-            const formData = new FormData(shopSuggestionForm);
-
-            submitShopSuggestion.disabled = true;
-            submitShopSuggestion.textContent = "Submitting...";
-            shopSuggestionMessage.textContent = "";
-
-            try {
-                const response = await fetch(
-                    '@Url.Action("SuggestShop", "User")',
-                    {
+                try {
+                    const response = await fetch(url, {
                         method: "POST",
                         headers: {
-                            "RequestVerificationToken": token
+                            "RequestVerificationToken": tokenInput.value,
+                            "Accept": "application/json"
                         },
-                        body: formData
+                        body: new FormData(form)
+                    });
+
+                    const result = await response.json();
+                    message.textContent = result.message || (response.ok ? "Submission completed." : "Submission failed.");
+                    message.classList.add("alert", response.ok && result.success ? "alert-success" : "alert-danger");
+
+                    if (response.ok && result.success) {
+                        form.reset();
+                        if (productSelect) {
+                            Array.from(productSelect.options).forEach(option => option.hidden = false);
+                        }
+                        if (productSearch) productSearch.value = "";
+                        setTimeout(() => window.location.reload(), 1200);
                     }
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.message || "Unable to submit shop suggestion.");
+                } catch (error) {
+                    message.textContent = "Unable to submit your request. Please check your connection and try again.";
+                    message.classList.add("alert", "alert-danger");
+                } finally {
+                    button.disabled = false;
+                    button.textContent = buttonText;
                 }
+            }
 
-                shopSuggestionMessage.className = "alert alert-success mt-3";
-                shopSuggestionMessage.textContent = result.message;
+            if (priceForm) {
+                priceForm.addEventListener("submit", function (event) {
+                    event.preventDefault();
+                    if (!priceForm.reportValidity()) return;
+                    submitForm(
+                        priceForm,
+                        "submitPriceReport",
+                        "priceReportMessage",
+                        '@Url.Action("SubmitPriceReport", "User")',
+                        "Submit Price Report"
+                    );
+                });
+            }
 
-                shopSuggestionForm.reset();
+            if (shopForm) {
+                shopForm.addEventListener("submit", function (event) {
+                    event.preventDefault();
+                    if (!shopForm.reportValidity()) return;
+                    submitForm(
+                        shopForm,
+                        "submitShopSuggestion",
+                        "shopSuggestionMessage",
+                        '@Url.Action("SuggestShop", "User")',
+                        "Submit Shop Suggestion"
+                    );
+                });
+            }
 
-                setTimeout(() => {
-                    window.location.reload();
-                }, 1200);
-            } catch (error) {
-                shopSuggestionMessage.className = "alert alert-danger mt-3";
-                shopSuggestionMessage.textContent = error.message;
-            } finally {
-                submitShopSuggestion.disabled = false;
-                submitShopSuggestion.textContent = "Submit Shop Suggestion";
+            if (productSearch && productSelect) {
+                productSearch.addEventListener("input", function () {
+                    const search = this.value.trim().toLowerCase();
+                    Array.from(productSelect.options).forEach(option => {
+                        if (option.value) {
+                            option.hidden = !option.text.toLowerCase().includes(search);
+                        }
+                    });
+                    if (productSelect.selectedOptions[0]?.hidden) {
+                        productSelect.value = "";
+                    }
+                });
+            }
+
+            if (location.hash === "#history" || location.hash === "#shop-history") {
+                const historyTab = document.getElementById("history-tab");
+                if (historyTab && window.bootstrap) {
+                    bootstrap.Tab.getOrCreateInstance(historyTab).show();
+                }
             }
         });
     </script>

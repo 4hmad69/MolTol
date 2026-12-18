@@ -1373,3 +1373,438 @@ h1, h2, h3, h4, h5, h6,
         align-items: flex-start !important;
     }
 }
+
+
+/* MolTol User Dashboard */
+.user-dashboard-page {
+    background: var(--background);
+}
+
+.user-dashboard-header {
+    padding: 48px 0 42px;
+    background: var(--light-green);
+    border-bottom: 1px solid #DDE7D7;
+}
+
+    .user-dashboard-header .dashboard-title {
+        margin-bottom: 9px;
+        font-size: clamp(27px, 3vw, 36px);
+        letter-spacing: -1px;
+    }
+
+    .user-dashboard-header p {
+        color: #667264;
+        font-size: 15px;
+    }
+
+.user-dashboard-main {
+    padding: 42px 0 70px;
+}
+
+.user-dashboard-section-title {
+    margin: 0 0 20px;
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.user-dashboard-stats .stat-card {
+    min-height: 158px;
+    padding: 23px;
+    border-radius: 9px;
+    box-shadow: 0 5px 18px rgba(23, 63, 43, 0.045);
+}
+
+.user-dashboard-stats .dashboard-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 8px;
+    background: var(--light-green);
+    font-size: 20px;
+}
+
+.user-dashboard-stats .stat-number {
+    margin-top: 17px;
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+.user-dashboard-stats .stat-label {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-dashboard-actions .custom-card {
+    padding: 25px;
+    border-radius: 9px;
+    box-shadow: 0 4px 16px rgba(23, 63, 43, 0.035);
+}
+
+    .user-dashboard-actions .custom-card h5 {
+        margin-bottom: 9px;
+        color: var(--primary);
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .user-dashboard-actions .custom-card p {
+        min-height: 48px;
+        margin-bottom: 19px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+.user-dashboard-actions .category-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.user-dashboard-panel {
+    margin-top: 25px;
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    box-shadow: 0 4px 18px rgba(23, 63, 43, 0.035);
+}
+
+.user-dashboard-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+    .user-dashboard-panel-title i {
+        color: var(--secondary);
+        font-size: 20px;
+    }
+
+.user-dashboard-panel .form-label {
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.user-dashboard-panel .form-control, .user-dashboard-panel .form-select {
+    min-height: 45px;
+    background-color: #FFFEFC;
+    font-size: 14px;
+}
+
+.user-dashboard-panel .btn {
+    min-height: 43px;
+    font-size: 14px;
+}
+
+.user-dashboard-filter {
+    max-width: 570px;
+}
+
+    .user-dashboard-filter .form-select {
+        min-width: 0;
+    }
+
+.user-dashboard-table {
+    margin-bottom: 0;
+}
+
+    .user-dashboard-table thead th {
+        padding: 14px 16px;
+        background: #F1F3EC;
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 750;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .user-dashboard-table tbody td {
+        padding: 15px 16px;
+        color: #4E574D;
+        font-size: 14px;
+        border-color: #EEEAE1;
+    }
+
+    .user-dashboard-table tbody tr:hover {
+        background: #FAFAF6;
+    }
+
+    .user-dashboard-table .badge {
+        padding: 6px 9px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+.user-dashboard-message {
+    font-size: 14px;
+}
+
+.user-dashboard-footer {
+    margin-top: 0;
+}
+
+@media (max-width: 767.98px) {
+    .user-dashboard-header {
+        padding: 35px 0;
+    }
+
+    .user-dashboard-main {
+        padding: 30px 0 48px;
+    }
+
+    .user-dashboard-stats .stat-card {
+        min-height: 140px;
+    }
+
+    .user-dashboard-panel {
+        padding: 20px 16px;
+    }
+
+    .user-dashboard-filter {
+        max-width: none;
+    }
+
+        .user-dashboard-filter .d-flex {
+            flex-wrap: wrap;
+        }
+
+        .user-dashboard-filter .form-select {
+            flex: 1 1 100%;
+        }
+
+    .user-dashboard-table thead th, .user-dashboard-table tbody td {
+        padding: 12px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+
+/* User Dashboard - TA usability updates */
+.user-dashboard-stats .col-6,
+.user-dashboard-stats .col-lg-3 {
+    min-width: 0;
+}
+
+.user-dashboard-tabs {
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+    .user-dashboard-tabs .nav-link {
+        margin: 0;
+        padding: 13px 18px;
+        border: 1px solid transparent;
+        border-radius: 7px 7px 0 0;
+        color: #687366;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+        .user-dashboard-tabs .nav-link:hover {
+            color: var(--primary);
+            background: #EEF2E9;
+            border-color: transparent;
+        }
+
+        .user-dashboard-tabs .nav-link.active {
+            color: var(--primary);
+            background: #FFFFFF;
+            border-color: var(--border) var(--border) #FFFFFF;
+        }
+
+.user-dashboard-tab-content {
+    padding-top: 20px;
+}
+
+    .user-dashboard-tab-content > .tab-pane > .user-dashboard-panel:first-child {
+        margin-top: 0;
+    }
+
+    .user-dashboard-tab-content .user-dashboard-panel {
+        margin-top: 0;
+        margin-bottom: 25px;
+    }
+
+    .user-dashboard-tab-content .tab-pane > .user-dashboard-panel:last-child {
+        margin-bottom: 0;
+    }
+
+#productSearch {
+    min-height: 43px;
+    font-size: 14px;
+}
+
+@media (max-width: 575.98px) {
+    .user-dashboard-tabs {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 5px;
+        border-bottom: 0;
+    }
+
+        .user-dashboard-tabs .nav-link {
+            width: 100%;
+            text-align: left;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+        }
+
+            .user-dashboard-tabs .nav-link.active {
+                border-color: var(--secondary);
+                background: #EAF0E5;
+            }
+
+    .user-dashboard-tab-content {
+        padding-top: 14px;
+    }
+}
+
+
+/* MolTol User Navbar - Professional Refinement */
+.navbar:has(#userNavbar) {
+    min-height: 76px;
+    padding: 10px 0;
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 16px rgba(23, 63, 43, 0.055);
+    z-index: 1030;
+}
+
+    .navbar:has(#userNavbar) > .container {
+        gap: 24px;
+    }
+
+    .navbar:has(#userNavbar) .navbar-brand {
+        padding: 5px 0;
+        font-size: 29px;
+        letter-spacing: -1.4px;
+    }
+
+    .navbar:has(#userNavbar) .navbar-nav {
+        align-items: center;
+        gap: 5px;
+    }
+
+        .navbar:has(#userNavbar) .navbar-nav .nav-link {
+            position: relative;
+            margin: 0;
+            padding: 12px 14px;
+            border-radius: 6px;
+            color: #59665A;
+            font-size: 14px;
+            font-weight: 650;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+            .navbar:has(#userNavbar) .navbar-nav .nav-link:hover,
+            .navbar:has(#userNavbar) .navbar-nav .nav-link:focus {
+                color: var(--primary);
+                background: #F1F4ED;
+            }
+
+            .navbar:has(#userNavbar) .navbar-nav .nav-link.active {
+                color: var(--primary);
+                background: #EAF0E5;
+            }
+
+                .navbar:has(#userNavbar) .navbar-nav .nav-link.active::after {
+                    position: absolute;
+                    right: 14px;
+                    bottom: 4px;
+                    left: 14px;
+                    height: 2px;
+                    border-radius: 2px;
+                    background: var(--secondary);
+                    content: "";
+                }
+
+    .navbar:has(#userNavbar) .btn-outline-custom {
+        min-width: 42px;
+        min-height: 42px;
+        padding: 8px 12px;
+    }
+
+    .navbar:has(#userNavbar) .btn-primary-custom {
+        min-height: 42px;
+        padding: 9px 18px;
+    }
+
+    .navbar:has(#userNavbar) .dropdown-menu {
+        margin-top: 12px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        box-shadow: 0 12px 30px rgba(23, 63, 43, 0.12);
+    }
+
+    .navbar:has(#userNavbar) .navbar-toggler {
+        padding: 7px 10px;
+        border-color: var(--border);
+        border-radius: 7px;
+    }
+
+        .navbar:has(#userNavbar) .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(47, 104, 69, 0.12);
+        }
+
+@media (max-width: 991.98px) {
+    .navbar:has(#userNavbar) {
+        padding: 9px 0;
+    }
+
+        .navbar:has(#userNavbar) .navbar-collapse {
+            padding: 14px 0 5px;
+        }
+
+        .navbar:has(#userNavbar) .navbar-nav {
+            align-items: stretch;
+            gap: 3px;
+            margin-bottom: 14px;
+        }
+
+            .navbar:has(#userNavbar) .navbar-nav .nav-link {
+                padding: 11px 13px;
+            }
+
+                .navbar:has(#userNavbar) .navbar-nav .nav-link.active::after {
+                    display: none;
+                }
+
+        .navbar:has(#userNavbar) .navbar-collapse > .d-flex {
+            flex-wrap: wrap;
+            gap: 10px !important;
+            padding: 12px 0 4px;
+            border-top: 1px solid var(--border);
+        }
+}
+
+@media (max-width: 575.98px) {
+    .navbar:has(#userNavbar) > .container {
+        gap: 12px;
+    }
+
+    .navbar:has(#userNavbar) .navbar-brand {
+        font-size: 26px;
+    }
+
+    .navbar:has(#userNavbar) .navbar-collapse > .d-flex {
+        align-items: flex-start !important;
+    }
+
+        .navbar:has(#userNavbar) .navbar-collapse > .d-flex > span {
+            flex: 1 1 calc(100% - 55px);
+            align-self: center;
+        }
+}

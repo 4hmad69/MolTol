@@ -1,49 +1,44 @@
-﻿<nav class="navbar navbar-expand-lg sticky-top">
+﻿
+<nav class="navbar navbar-expand-lg sticky-top user-navbar">
     <div class="container">
-
-        <a class="navbar-brand" asp-controller="User" asp-action="Index">
+        <a class="navbar-brand user-navbar-brand" asp-controller="User" asp-action="Index">
             MolTol<span class="brand-dot">.</span>
         </a>
 
         <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#userNavbar">
+                data-bs-toggle="collapse" data-bs-target="#userNavbar"
+                aria-controls="userNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="userNavbar">
-
-            <ul class="navbar-nav mx-auto">
-
+            <ul class="navbar-nav mx-auto user-navbar-links">
                 <li class="nav-item">
                     <a class="nav-link active" asp-controller="User" asp-action="Index">
                         Dashboard
                     </a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link" href="#report-price">
+                    <a class="nav-link dashboard-tab-link" href="#price-pane" data-tab="price-tab">
                         Report Price
                     </a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link" href="#shop-suggestion">
+                    <a class="nav-link dashboard-tab-link" href="#shop-pane" data-tab="shop-tab">
                         Suggest Shop
                     </a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link" href="#history">
-                        Report History
+                    <a class="nav-link dashboard-tab-link" href="#history-pane" data-tab="history-tab">
+                        History
                     </a>
                 </li>
-
             </ul>
 
-            <div class="d-flex align-items-center gap-3">
-
+            <div class="d-flex align-items-center gap-3 user-navbar-actions">
                 <div class="dropdown">
-                    <button class="btn btn-outline-custom position-relative"
+                    <button class="btn user-notification-btn position-relative"
                             type="button"
                             id="notificationDropdown"
                             data-bs-toggle="dropdown"
@@ -56,9 +51,8 @@
                         </span>
                     </button>
 
-                    <div class="dropdown-menu dropdown-menu-end p-2"
-                         aria-labelledby="notificationDropdown"
-                         style="width: 320px;">
+                    <div class="dropdown-menu dropdown-menu-end p-2 user-notification-menu"
+                         aria-labelledby="notificationDropdown">
                         <div class="fw-semibold px-2 py-1">Notifications</div>
                         <hr class="dropdown-divider" />
                         <div id="notificationList" class="small">
@@ -69,27 +63,64 @@
                     </div>
                 </div>
 
-                <span class="fw-semibold text-primary">
-                    <i class="bi bi-person-circle me-1"></i>
-                    @(User.FindFirst("FullName")?.Value ?? User.Identity?.Name)
-                </span>
+                <div class="user-navbar-profile">
+                    <span class="user-profile-icon">
+                        <i class="bi bi-person"></i>
+                    </span>
+                    <span class="user-profile-name">
+                        @(User.FindFirst("FullName")?.Value ?? User.Identity?.Name)
+                    </span>
+                </div>
 
                 <a asp-controller="Home" asp-action="Index"
-                   class="btn btn-outline-custom">
-                    Home
+                   class="btn user-home-btn">
+                    <i class="bi bi-house-door me-1"></i> Home
                 </a>
 
                 <form asp-area="Identity" asp-page="/Account/Logout"
-                      asp-route-returnUrl="/"
-                      method="post">
-                    <button type="submit" class="btn btn-primary-custom">
-                        Logout
+                      asp-route-returnUrl="/" method="post">
+                    <button type="submit" class="btn user-logout-btn">
+                        Logout <i class="bi bi-box-arrow-right ms-1"></i>
                     </button>
                 </form>
-
             </div>
-
         </div>
-
     </div>
 </nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".dashboard-tab-link").forEach(link => {
+            link.addEventListener("click", function (event) {
+                event.preventDefault();
+
+                const tabButton = document.getElementById(this.dataset.tab);
+
+                if (tabButton && window.bootstrap) {
+                    bootstrap.Tab.getOrCreateInstance(tabButton).show();
+
+                    const workspace = document.querySelector(".user-dashboard-workspace");
+
+                    if (workspace) {
+                        workspace.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start"
+                        });
+                    }
+
+                    document.querySelectorAll(".user-navbar-links .nav-link")
+                        .forEach(item => item.classList.remove("active"));
+
+                    this.classList.add("active");
+                }
+
+                const navbarCollapse = document.getElementById("userNavbar");
+
+                if (navbarCollapse && window.bootstrap &&
+                    navbarCollapse.classList.contains("show")) {
+                    bootstrap.Collapse.getOrCreateInstance(navbarCollapse).hide();
+                }
+            });
+        });
+    });
+</script>
