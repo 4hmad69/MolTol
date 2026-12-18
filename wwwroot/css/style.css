@@ -3411,3 +3411,224 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
+
+/* Admin Create/Edit Forms */
+
+.admin-form-page {
+    min-height: calc(100vh - 160px);
+    padding: 38px 0 65px;
+    background: #F8F5ED;
+}
+
+.admin-form-back {
+    margin-bottom: 28px;
+}
+
+    .admin-form-back a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #58705D;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .admin-form-back a:hover {
+            color: #173F2B;
+        }
+
+.admin-form-header {
+    margin-bottom: 28px;
+}
+
+    .admin-form-header h1 {
+        margin: 9px 0;
+        color: #292D29;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .admin-form-header p {
+        margin: 0;
+        color: #707A70;
+        font-size: 14px;
+    }
+
+.admin-form-card {
+    max-width: 720px;
+    padding: 32px;
+    border: 1px solid #E7E1D5;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 28px rgba(41, 45, 41, 0.045);
+}
+
+.admin-form-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 23px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #EEEAE1;
+}
+
+.admin-form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #EAF0E8;
+    color: #28583A;
+    font-size: 21px;
+}
+
+.admin-form-card-heading h2 {
+    margin: 0 0 5px;
+    color: #292D29;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.admin-form-card-heading p {
+    margin: 0;
+    color: #7A8179;
+    font-size: 12px;
+}
+
+.admin-form-field {
+    margin-bottom: 22px;
+}
+
+    .admin-form-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #343A34;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .admin-form-field .form-control,
+    .admin-form-field .form-select {
+        min-height: 46px;
+        padding: 10px 13px;
+        border: 1px solid #DEDCD3;
+        border-radius: 7px;
+        background-color: #FFFFFF;
+        color: #292D29;
+        font-size: 13px;
+        box-shadow: none;
+    }
+
+        .admin-form-field .form-control:focus,
+        .admin-form-field .form-select:focus {
+            border-color: #64816A;
+            box-shadow: 0 0 0 3px rgba(100, 129, 106, 0.12);
+        }
+
+    .admin-form-field small {
+        display: block;
+        margin-top: 7px;
+        color: #858B82;
+        font-size: 11px;
+    }
+
+.admin-form-validation {
+    display: block;
+    margin-top: 5px;
+    color: #B44747;
+    font-size: 12px;
+}
+
+.admin-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+    margin-top: 27px;
+    border-top: 1px solid #EEEAE1;
+}
+
+.admin-form-submit,
+.admin-form-cancel {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 19px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-form-submit {
+    border: 1px solid #173F2B;
+    background: #173F2B;
+    color: #FFFFFF;
+}
+
+    .admin-form-submit:hover {
+        border-color: #2F6845;
+        background: #2F6845;
+        color: #FFFFFF;
+    }
+
+.admin-form-cancel {
+    border: 1px solid #DEDCD3;
+    background: #FFFFFF;
+    color: #596359;
+}
+
+    .admin-form-cancel:hover {
+        border-color: #A8BE91;
+        background: #F4F6F1;
+        color: #173F2B;
+    }
+
+@media (max-width: 575.98px) {
+    .admin-form-page {
+        padding: 25px 0 45px;
+    }
+
+    .admin-form-header h1 {
+        font-size: 25px;
+    }
+
+    .admin-form-card {
+        padding: 21px 17px;
+    }
+
+    .admin-form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-form-submit,
+    .admin-form-cancel {
+        width: 100%;
+    }
+}
+
+.admin-current-status {
+    padding: 15px;
+    border: 1px solid #E7E1D5;
+    border-radius: 8px;
+    background: #FAF9F5;
+}
+
+    .admin-current-status label {
+        margin-bottom: 10px;
+    }
+
+
+.admin-form-textarea {
+    min-height: 110px;
+    resize: vertical;
+}
