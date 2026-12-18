@@ -6,58 +6,79 @@
 
 @await Html.PartialAsync("_AdminNavbar")
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
+<main class="admin-form-page">
+    <div class="container">
 
-            <div class="mb-4">
-                <h2 class="text-primary fw-bold">Add New Area</h2>
-                <p class="text-secondary">
-                    Add a neighbourhood or area to MolTol.
-                </p>
-            </div>
+        <div class="admin-form-back">
+            <a asp-action="Areas">
+                <i class="bi bi-arrow-left"></i>
+                Back to Areas
+            </a>
+        </div>
 
-            <div class="card border-0 shadow-sm">
-                <div class="card-body p-4">
+        <div class="admin-form-header">
+            <span class="admin-eyebrow">LOCATION MANAGEMENT</span>
+            <h1>Add New Area</h1>
+            <p>Add a neighbourhood or market area to MolTol.</p>
+        </div>
 
-                    <form asp-action="CreateArea" method="post">
-                        @Html.AntiForgeryToken()
-
-                        <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3"></div>
-
-                        <div class="mb-4">
-                            <label asp-for="Name" class="form-label fw-semibold">
-                                Area Name
-                            </label>
-
-                            <input asp-for="Name"
-                                   class="form-control"
-                                   placeholder="Enter area name" />
-
-                            <span asp-validation-for="Name"
-                                  class="text-danger"></span>
-                        </div>
-
-                        <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-primary">
-                                Add Area
-                            </button>
-
-                            <a asp-action="Areas"
-                               class="btn btn-outline-secondary">
-                                Cancel
-                            </a>
-                        </div>
-
-                    </form>
-
+        <div class="admin-form-card">
+            <div class="admin-form-card-heading">
+                <div class="admin-form-icon">
+                    <i class="bi bi-geo-alt"></i>
+                </div>
+                <div>
+                    <h2>Area Information</h2>
+                    <p>Enter the name of the new neighbourhood or area.</p>
                 </div>
             </div>
 
+            <form asp-action="CreateArea" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger mb-4"></div>
+
+                <div class="admin-form-field">
+                    <label asp-for="Name">Area Name</label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="e.g. Johar Town" />
+
+                    <span asp-validation-for="Name"
+                          class="admin-form-validation"></span>
+
+                    <small>Enter the neighbourhood or market area name.</small>
+                </div>
+
+                <div class="admin-form-actions">
+                    <button type="submit" class="admin-form-submit">
+                        <i class="bi bi-plus-lg"></i>
+                        Add Area
+                    </button>
+
+                    <a asp-action="Areas" class="admin-form-cancel">
+                        Cancel
+                    </a>
+                </div>
+            </form>
         </div>
+
     </div>
-</div>
+</main>
+
+<footer class="footer admin-footer">
+    <div class="container text-center">
+        <a asp-controller="Admin" asp-action="Index" class="admin-footer-brand">
+            MolTol<span>.</span>
+        </a>
+        <p class="admin-footer-description">MolTol Administration Panel</p>
+        <p class="admin-footer-copyright">
+            &copy; @DateTime.Now.Year MolTol. All Rights Reserved.
+        </p>
+    </div>
+</footer>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
