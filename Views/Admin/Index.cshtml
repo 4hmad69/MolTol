@@ -6,371 +6,336 @@
 
 @await Html.PartialAsync("_AdminNavbar")
 
-<section class="dashboard-header">
-    <div class="container">
-        <h2 class="dashboard-title">
-            Admin Dashboard
-        </h2>
+<main class="admin-dashboard">
 
-        <p class="text-secondary mb-0">
-            Manage MolTol's products, categories, areas and user reports.
-        </p>
-    </div>
-</section>
-
-<section class="section-padding">
-    <div class="container">
-
-        <h4 class="fw-bold text-primary mb-4">
-            Platform Overview
-        </h4>
-
-        <div class="row g-4">
-
-            <div class="col-6 col-lg-4">
-                <div class="stat-card">
-                    <i class="bi bi-box-seam dashboard-icon"></i>
-                    <div class="stat-number mt-3">@Model.TotalProducts</div>
-                    <div class="stat-label">Products</div>
-                    <div class="text-secondary small mt-2">
-                        <span class="text-success">@Model.ActiveProducts Active</span>
-                        <span class="mx-1">|</span>
-                        <span class="text-danger">@Model.InactiveProducts Inactive</span>
-                    </div>
-                </div>
+    <section class="admin-welcome">
+        <div class="container">
+            <div>
+                <span class="admin-eyebrow">MOLTOL MANAGEMENT</span>
+                <h1>Admin Dashboard</h1>
+                <p>Manage your platform, review submissions and monitor activity.</p>
             </div>
-
-            <div class="col-6 col-lg-4">
-                <div class="stat-card">
-                    <i class="bi bi-grid dashboard-icon"></i>
-                    <div class="stat-number mt-3">@Model.TotalCategories</div>
-                    <div class="stat-label">Total Categories</div>
-                    <div class="text-secondary small mt-2">
-                        <span class="text-success">@Model.ActiveCategories Active</span>
-                        <span class="mx-1">|</span>
-                        <span class="text-danger">@Model.InactiveCategories Inactive</span>
-                    </div>
-                </div>
+            <div class="admin-welcome-icon">
+                <i class="bi bi-speedometer2"></i>
             </div>
-
-            <div class="col-6 col-lg-4">
-                <div class="stat-card">
-                    <i class="bi bi-geo-alt dashboard-icon"></i>
-                    <div class="stat-number mt-3">@Model.TotalAreas</div>
-                    <div class="stat-label">Areas</div>
-                    <div class="text-secondary small mt-2">
-                        <span class="text-success">@Model.ActiveAreas Active</span>
-                        <span class="mx-1">|</span>
-                        <span class="text-danger">@Model.InactiveAreas Inactive</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-6 col-lg-4">
-                <div class="stat-card">
-                    <i class="bi bi-shop dashboard-icon"></i>
-                    <div class="stat-number mt-3">@Model.TotalShops</div>
-                    <div class="stat-label">Total Shops</div>
-                </div>
-            </div>
-
-            <div class="col-6 col-lg-4">
-                <div class="stat-card">
-                    <i class="bi bi-clock-history dashboard-icon"></i>
-                    <div class="stat-number mt-3" id="pendingReportsCount">@Model.PendingReports</div>
-                    <div class="stat-label">Pending Reports</div>
-                </div>
-            </div>
-
         </div>
+    </section>
 
-        <h4 class="fw-bold text-primary mt-5 mb-4">
-            Management
-        </h4>
+    <div class="container admin-dashboard-content">
 
-        <div class="row g-4">
-
-            <div class="col-md-6 col-lg-3">
-                <div class="custom-card" id="products">
-                    <div class="category-icon">
-                        <i class="bi bi-box-seam"></i>
-                    </div>
-
-                    <h5 class="fw-bold">Products</h5>
-
-                    <p class="text-secondary small">
-                        Manage grocery and household products
-                        available on MolTol.
-                    </p>
-
-                    <a asp-controller="Admin" asp-action="Products" class="btn btn-outline-custom w-100">
-                        Manage Products
-                    </a>
+        <section class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <span class="admin-eyebrow">OVERVIEW</span>
+                    <h2>Platform Statistics</h2>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3">
-                <div class="custom-card" id="categories">
-                    <div class="category-icon">
-                        <i class="bi bi-grid"></i>
+            <div class="row g-3">
+
+                <div class="col-6 col-md-4 col-xl">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span>Products</span>
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <div class="admin-stat-number">@Model.TotalProducts</div>
+                        <div class="admin-stat-detail">
+                            <span class="admin-positive">@Model.ActiveProducts Active</span>
+                            <span class="admin-negative">@Model.InactiveProducts Inactive</span>
+                        </div>
                     </div>
+                </div>
 
-                    <h5 class="fw-bold">Categories</h5>
+                <div class="col-6 col-md-4 col-xl">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span>Categories</span>
+                            <i class="bi bi-grid"></i>
+                        </div>
+                        <div class="admin-stat-number">@Model.TotalCategories</div>
+                        <div class="admin-stat-detail">
+                            <span class="admin-positive">@Model.ActiveCategories Active</span>
+                            <span class="admin-negative">@Model.InactiveCategories Inactive</span>
+                        </div>
+                    </div>
+                </div>
 
-                    <p class="text-secondary small">
-                        Organize products into relevant
-                        grocery categories.
-                    </p>
+                <div class="col-6 col-md-4 col-xl">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span>Areas</span>
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div class="admin-stat-number">@Model.TotalAreas</div>
+                        <div class="admin-stat-detail">
+                            <span class="admin-positive">@Model.ActiveAreas Active</span>
+                            <span class="admin-negative">@Model.InactiveAreas Inactive</span>
+                        </div>
+                    </div>
+                </div>
 
-                    <a asp-controller="Admin" asp-action="Categories" class="btn btn-outline-custom w-100">
-                        Manage Categories
-                    </a>
+                <div class="col-6 col-md-4 col-xl">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span>Shops</span>
+                            <i class="bi bi-shop"></i>
+                        </div>
+                        <div class="admin-stat-number">@Model.TotalShops</div>
+                        <div class="admin-stat-detail">
+                            <span>Registered shops</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-xl">
+                    <div class="admin-stat-card admin-stat-pending">
+                        <div class="admin-stat-top">
+                            <span>Pending Reports</span>
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div class="admin-stat-number" id="pendingReportsCount">@Model.PendingReports</div>
+                        <div class="admin-stat-detail">
+                            <span>Awaiting review</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <div class="admin-section-heading">
+                <div>
+                    <span class="admin-eyebrow">PLATFORM CONTROL</span>
+                    <h2>Management</h2>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3">
-                <div class="custom-card" id="areas">
-                    <div class="category-icon">
-                        <i class="bi bi-geo-alt"></i>
-                    </div>
+            <div class="row g-3">
 
-                    <h5 class="fw-bold">Areas</h5>
-
-                    <p class="text-secondary small">
-                        Manage local areas and market
-                        locations.
-                    </p>
-
-                    <a asp-controller="Admin" asp-action="Areas" class="btn btn-outline-custom w-100">
-                        Manage Areas
+                <div class="col-6 col-lg">
+                    <a asp-controller="Admin" asp-action="Products" class="admin-management-item">
+                        <span class="admin-management-icon"><i class="bi bi-box-seam"></i></span>
+                        <span class="admin-management-title">Products</span>
+                        <span class="admin-management-description">Manage products</span>
+                        <span class="admin-management-arrow"><i class="bi bi-arrow-up-right"></i></span>
                     </a>
                 </div>
-            </div>
 
-            <div class="col-md-6 col-lg-3">
-                <div class="custom-card" id="shops">
-                    <div class="category-icon">
-                        <i class="bi bi-shop"></i>
-                    </div>
-
-                    <h5 class="fw-bold">Shops</h5>
-
-                    <p class="text-secondary small">
-                        View and manage all registered shops on MolTol.
-                    </p>
-
-                    <a asp-controller="Admin" asp-action="Shops"
-                       class="btn btn-outline-custom w-100">
-                        Manage Shops
+                <div class="col-6 col-lg">
+                    <a asp-controller="Admin" asp-action="Categories" class="admin-management-item">
+                        <span class="admin-management-icon"><i class="bi bi-grid"></i></span>
+                        <span class="admin-management-title">Categories</span>
+                        <span class="admin-management-description">Organize products</span>
+                        <span class="admin-management-arrow"><i class="bi bi-arrow-up-right"></i></span>
                     </a>
                 </div>
-            </div>
 
-            <div class="col-md-6 col-lg-3">
-                <div class="custom-card" id="reports">
-                    <div class="category-icon">
-                        <i class="bi bi-clipboard-check"></i>
-                    </div>
-
-                    <h5 class="fw-bold">Price Reports</h5>
-
-                    <p class="text-secondary small">
-                        Review submitted price reports
-                        and moderate their status.
-                    </p>
-
-                    <a href="#reports-table" class="btn btn-primary-custom w-100">
-                        Review Reports
+                <div class="col-6 col-lg">
+                    <a asp-controller="Admin" asp-action="Areas" class="admin-management-item">
+                        <span class="admin-management-icon"><i class="bi bi-geo-alt"></i></span>
+                        <span class="admin-management-title">Areas</span>
+                        <span class="admin-management-description">Manage locations</span>
+                        <span class="admin-management-arrow"><i class="bi bi-arrow-up-right"></i></span>
                     </a>
                 </div>
+
+                <div class="col-6 col-lg">
+                    <a asp-controller="Admin" asp-action="Shops" class="admin-management-item">
+                        <span class="admin-management-icon"><i class="bi bi-shop"></i></span>
+                        <span class="admin-management-title">Shops</span>
+                        <span class="admin-management-description">Manage local shops</span>
+                        <span class="admin-management-arrow"><i class="bi bi-arrow-up-right"></i></span>
+                    </a>
+                </div>
+
+                <div class="col-6 col-lg">
+                    <a href="#reports-table" class="admin-management-item">
+                        <span class="admin-management-icon"><i class="bi bi-clipboard-check"></i></span>
+                        <span class="admin-management-title">Reports</span>
+                        <span class="admin-management-description">Review submissions</span>
+                        <span class="admin-management-arrow"><i class="bi bi-arrow-up-right"></i></span>
+                    </a>
+                </div>
+
             </div>
+        </section>
 
-        </div>
+        <section class="admin-section" id="reports-table">
+            <div class="admin-table-panel">
+                <div class="admin-table-heading">
+                    <div>
+                        <span class="admin-eyebrow">USER SUBMISSIONS</span>
+                        <h2>Pending Price Reports</h2>
+                        <p>Review and moderate submitted product prices.</p>
+                    </div>
 
-        <div class="custom-card mt-5" id="reports-table">
+                    <span class="admin-count-badge pending-count">
+                        @Model.PendingReports Pending
+                    </span>
+                </div>
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-                <h4 class="fw-bold text-primary mb-0">
-                    Pending Price Reports
-                </h4>
-
-                <span class="badge status-pending p-2 pending-count">
-                    @Model.PendingReports Pending
-                </span>
-            </div>
-
-            <div class="table-responsive">
-                <table class="table align-middle">
-                    <thead>
-                        <tr>
-                            <th>Report ID</th>
-                            <th>Product ID</th>
-                            <th>Shop ID</th>
-                            <th>User ID</th>
-                            <th>Price</th>
-                            <th>Report Date</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @if (Model.PendingPriceReports.Count == 0)
-                        {
+                <div class="table-responsive">
+                    <table class="table admin-data-table align-middle">
+                        <thead>
                             <tr>
-                                <td colspan="8" class="text-center text-secondary py-4">
-                                    No pending price reports.
-                                </td>
+                                <th>Report ID</th>
+                                <th>Product ID</th>
+                                <th>Shop ID</th>
+                                <th>User ID</th>
+                                <th>Price</th>
+                                <th>Report Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
                             </tr>
-                        }
-                        else
-                        {
-                            @foreach (var report in Model.PendingPriceReports)
+                        </thead>
+                        <tbody>
+                            @if (Model.PendingPriceReports.Count == 0)
                             {
                                 <tr>
-                                    <td>@report.ReportId</td>
-                                    <td>@report.ProductId</td>
-                                    <td>@report.ShopId</td>
-                                    <td>@report.UserId</td>
-                                    <td>Rs. @report.Price.ToString("N2")</td>
-                                    <td>@report.ReportDate.ToString("dd MMM yyyy")</td>
-                                    <td>
-                                        <span class="badge status-pending">
-                                            @report.Status
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex gap-2">
-                                            <form method="post"
-                                                  action="@Url.Action("UpdatePriceReportStatus", "Admin")"
-                                                  class="review-form">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="reportId" value="@report.ReportId" />
-                                                <input type="hidden" name="status" value="Approved" />
-                                                <button type="submit" class="btn btn-sm btn-success">
-                                                    Approve
-                                                </button>
-                                            </form>
-
-                                            <form method="post"
-                                                  action="@Url.Action("UpdatePriceReportStatus", "Admin")"
-                                                  class="review-form">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="reportId" value="@report.ReportId" />
-                                                <input type="hidden" name="status" value="Rejected" />
-                                                <button type="submit" class="btn btn-sm btn-danger">
-                                                    Reject
-                                                </button>
-                                            </form>
-                                        </div>
+                                    <td colspan="8" class="admin-empty-state">
+                                        <i class="bi bi-check-circle"></i>
+                                        <strong>All caught up!</strong>
+                                        <span>There are no pending price reports.</span>
                                     </td>
                                 </tr>
                             }
-                        }
-                    </tbody>
-                </table>
+                            else
+                            {
+                                @foreach (var report in Model.PendingPriceReports)
+                                {
+                                    <tr>
+                                        <td class="admin-record-id">#@report.ReportId</td>
+                                        <td>@report.ProductId</td>
+                                        <td>@report.ShopId</td>
+                                        <td>@report.UserId</td>
+                                        <td class="admin-price">Rs. @report.Price.ToString("N2")</td>
+                                        <td>@report.ReportDate.ToString("dd MMM yyyy")</td>
+                                        <td><span class="admin-status-pending">@report.Status</span></td>
+                                        <td>
+                                            <div class="admin-review-actions">
+                                                <form method="post"
+                                                      action="@Url.Action("UpdatePriceReportStatus", "Admin")"
+                                                      class="review-form">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="reportId" value="@report.ReportId" />
+                                                    <input type="hidden" name="status" value="Approved" />
+                                                    <button type="submit" class="admin-approve-btn">Approve</button>
+                                                </form>
+
+                                                <form method="post"
+                                                      action="@Url.Action("UpdatePriceReportStatus", "Admin")"
+                                                      class="review-form">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="reportId" value="@report.ReportId" />
+                                                    <input type="hidden" name="status" value="Rejected" />
+                                                    <button type="submit" class="admin-reject-btn">Reject</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
             </div>
+        </section>
 
-        </div>
+        <section class="admin-section" id="shop-suggestions">
+            <div class="admin-table-panel">
+                <div class="admin-table-heading">
+                    <div>
+                        <span class="admin-eyebrow">COMMUNITY SUBMISSIONS</span>
+                        <h2>Pending Shop Suggestions</h2>
+                        <p>Review shops suggested by MolTol users.</p>
+                    </div>
 
-        <div class="custom-card mt-5" id="shop-suggestions">
+                    <span class="admin-count-badge pending-count">
+                        @Model.PendingShops.Count Pending
+                    </span>
+                </div>
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-                <h4 class="fw-bold text-primary mb-0">
-                    Pending Shop Suggestions
-                </h4>
-
-                <span class="badge status-pending p-2 pending-count">
-                    @Model.PendingShops.Count Pending
-                </span>
-            </div>
-
-            <div class="table-responsive">
-                <table class="table align-middle">
-                    <thead>
-                        <tr>
-                            <th>Shop ID</th>
-                            <th>Shop Name</th>
-                            <th>Area ID</th>
-                            <th>Suggested By</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @if (Model.PendingShops.Count == 0)
-                        {
+                <div class="table-responsive">
+                    <table class="table admin-data-table align-middle">
+                        <thead>
                             <tr>
-                                <td colspan="7" class="text-center text-secondary py-4">
-                                    No pending shop suggestions.
-                                </td>
+                                <th>Shop ID</th>
+                                <th>Shop Name</th>
+                                <th>Area ID</th>
+                                <th>Suggested By</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
                             </tr>
-                        }
-                        else
-                        {
-                            @foreach (var shop in Model.PendingShops)
+                        </thead>
+                        <tbody>
+                            @if (Model.PendingShops.Count == 0)
                             {
                                 <tr>
-                                    <td>@shop.ShopId</td>
-                                    <td>@shop.Name</td>
-                                    <td>@shop.AreaId</td>
-                                    <td>@shop.SuggestedByUserId</td>
-                                    <td>@shop.CreatedAt.ToString("dd MMM yyyy")</td>
-                                    <td>
-                                        <span class="badge status-pending">
-                                            @shop.Status
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex gap-2">
-                                            <form method="post"
-                                                  action="@Url.Action("UpdateShopStatus", "Admin")"
-                                                  class="review-form">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="shopId" value="@shop.ShopId" />
-                                                <input type="hidden" name="status" value="Approved" />
-                                                <button type="submit" class="btn btn-sm btn-success">
-                                                    Approve
-                                                </button>
-                                            </form>
-
-                                            <form method="post"
-                                                  action="@Url.Action("UpdateShopStatus", "Admin")"
-                                                  class="review-form">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="shopId" value="@shop.ShopId" />
-                                                <input type="hidden" name="status" value="Rejected" />
-                                                <button type="submit" class="btn btn-sm btn-danger">
-                                                    Reject
-                                                </button>
-                                            </form>
-                                        </div>
+                                    <td colspan="7" class="admin-empty-state">
+                                        <i class="bi bi-check-circle"></i>
+                                        <strong>No pending suggestions</strong>
+                                        <span>There are no shop suggestions waiting for review.</span>
                                     </td>
                                 </tr>
                             }
-                        }
-                    </tbody>
-                </table>
-            </div>
+                            else
+                            {
+                                @foreach (var shop in Model.PendingShops)
+                                {
+                                    <tr>
+                                        <td class="admin-record-id">#@shop.ShopId</td>
+                                        <td class="admin-shop-name">@shop.Name</td>
+                                        <td>@shop.AreaId</td>
+                                        <td>@shop.SuggestedByUserId</td>
+                                        <td>@shop.CreatedAt.ToString("dd MMM yyyy")</td>
+                                        <td><span class="admin-status-pending">@shop.Status</span></td>
+                                        <td>
+                                            <div class="admin-review-actions">
+                                                <form method="post"
+                                                      action="@Url.Action("UpdateShopStatus", "Admin")"
+                                                      class="review-form">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="shopId" value="@shop.ShopId" />
+                                                    <input type="hidden" name="status" value="Approved" />
+                                                    <button type="submit" class="admin-approve-btn">Approve</button>
+                                                </form>
 
-        </div>
+                                                <form method="post"
+                                                      action="@Url.Action("UpdateShopStatus", "Admin")"
+                                                      class="review-form">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="shopId" value="@shop.ShopId" />
+                                                    <input type="hidden" name="status" value="Rejected" />
+                                                    <button type="submit" class="admin-reject-btn">Reject</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
 
     </div>
-</section>
+</main>
 
-<footer class="footer">
+<footer class="footer admin-footer">
     <div class="container text-center">
-        <h5 class="fw-bold">
-            MolTol<span class="brand-dot">.</span>
-        </h5>
+        <a asp-controller="Admin" asp-action="Index" class="admin-footer-brand">
+            MolTol<span>.</span>
+        </a>
 
-        <p class="small">
+        <p class="admin-footer-description">
             MolTol Administration Panel
         </p>
 
-        <p class="small mt-3">
+        <p class="admin-footer-copyright">
             &copy; @DateTime.Now.Year MolTol. All Rights Reserved.
         </p>
     </div>
@@ -388,8 +353,7 @@
             event.preventDefault();
 
             const buttons = form.closest("tr").querySelectorAll("button");
-
-            buttons.forEach(item => item.disabled = true);
+            buttons.forEach(button => button.disabled = true);
 
             try {
                 const formData = new FormData(form);
@@ -412,7 +376,7 @@
                 }
 
                 const row = form.closest("tr");
-                const table = form.closest(".custom-card");
+                const table = form.closest(".admin-table-panel");
 
                 row.remove();
 
@@ -422,10 +386,9 @@
 
                 countBadge.textContent = `${newCount} Pending`;
 
-                if (table.id === "reports-table") {
+                if (table.closest("#reports-table")) {
                     const pendingStat = document.getElementById("pendingReportsCount");
                     const currentPending = parseInt(pendingStat.textContent) || 0;
-
                     pendingStat.textContent = Math.max(0, currentPending - 1);
                 }
 
@@ -435,9 +398,9 @@
                     const emptyRow = document.createElement("tr");
                     const emptyCell = document.createElement("td");
 
-                    emptyCell.colSpan = table.id === "reports-table" ? 8 : 7;
-                    emptyCell.className = "text-center text-secondary py-4";
-                    emptyCell.textContent = table.id === "reports-table"
+                    emptyCell.colSpan = table.closest("#reports-table") ? 8 : 7;
+                    emptyCell.className = "admin-empty-state";
+                    emptyCell.textContent = table.closest("#reports-table")
                         ? "No pending price reports."
                         : "No pending shop suggestions.";
 
@@ -448,7 +411,7 @@
                 alert(result.message);
             } catch (error) {
                 alert(error.message);
-                buttons.forEach(item => item.disabled = false);
+                buttons.forEach(button => button.disabled = false);
             }
         });
     </script>
