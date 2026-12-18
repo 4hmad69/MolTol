@@ -6,45 +6,110 @@
 
 @await Html.PartialAsync("_AdminNavbar")
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-7 col-lg-6">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body p-4">
-                    <h2 class="text-primary fw-bold mb-2">Edit Category</h2>
-                    <p class="text-secondary mb-4">Update the selected category details.</p>
+<main class="admin-form-page">
+    <div class="container">
 
-                    <form asp-action="EditCategory" method="post">
-                        @Html.AntiForgeryToken()
+        <div class="admin-form-back">
+            <a asp-action="Categories">
+                <i class="bi bi-arrow-left"></i>
+                Back to Categories
+            </a>
+        </div>
 
-                        <input asp-for="CategoryId" type="hidden" />
+        <div class="admin-form-header">
+            <span class="admin-eyebrow">CATEGORY MANAGEMENT</span>
+            <h1>Edit Category</h1>
+            <p>Update the information of this product category.</p>
+        </div>
 
-                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-                        <div class="mb-3">
-                            <label asp-for="Name" class="form-label fw-semibold">Category Name</label>
-                            <input asp-for="Name" class="form-control" required />
-                            <span asp-validation-for="Name" class="text-danger"></span>
-                        </div>
-
-                        <div class="mb-4">
-                            <label asp-for="Description" class="form-label fw-semibold">Description</label>
-                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
-                            <span asp-validation-for="Description" class="text-danger"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Current Status</label>
-                            <input class="form-control" value="@(Model.IsActive ? "Active" : "Inactive")" readonly />
-                        </div>
-
-                        <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-primary">Update Category</button>
-                            <a asp-action="Categories" class="btn btn-outline-secondary">Cancel</a>
-                        </div>
-                    </form>
+        <div class="admin-form-card">
+            <div class="admin-form-card-heading">
+                <div class="admin-form-icon">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+                <div>
+                    <h2>Category Information</h2>
+                    <p>Make the necessary changes to this category.</p>
                 </div>
             </div>
+
+            <form asp-action="EditCategory" method="post">
+                @Html.AntiForgeryToken()
+
+                <input asp-for="CategoryId" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger mb-4"></div>
+
+                <div class="admin-form-field">
+                    <label asp-for="Name">Category Name</label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Enter category name"
+                           required />
+
+                    <span asp-validation-for="Name"
+                          class="admin-form-validation"></span>
+                </div>
+
+                <div class="admin-form-field">
+                    <label asp-for="Description">Description</label>
+
+                    <textarea asp-for="Description"
+                              class="form-control admin-form-textarea"
+                              rows="4"
+                              placeholder="Enter category description"></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="admin-form-validation"></span>
+                </div>
+
+                <div class="admin-form-field admin-current-status">
+                    <label>Current Status</label>
+
+                    @if (Model.IsActive)
+                    {
+                        <span class="admin-active-status">
+                            <span></span> Active
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="admin-inactive-status">
+                            <span></span> Inactive
+                        </span>
+                    }
+                </div>
+
+                <div class="admin-form-actions">
+                    <button type="submit" class="admin-form-submit">
+                        <i class="bi bi-check-lg"></i>
+                        Update Category
+                    </button>
+
+                    <a asp-action="Categories" class="admin-form-cancel">
+                        Cancel
+                    </a>
+                </div>
+            </form>
         </div>
+
     </div>
-</div>
+</main>
+
+<footer class="footer admin-footer">
+    <div class="container text-center">
+        <a asp-controller="Admin" asp-action="Index" class="admin-footer-brand">
+            MolTol<span>.</span>
+        </a>
+        <p class="admin-footer-description">MolTol Administration Panel</p>
+        <p class="admin-footer-copyright">
+            &copy; @DateTime.Now.Year MolTol. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
