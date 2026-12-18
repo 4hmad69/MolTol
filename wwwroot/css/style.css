@@ -174,7 +174,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .auth-section {
-    min-height: calc(100vh - 70px);
+    min-height: calc(100vh - 76px);
     display: flex;
     align-items: center;
     padding: 45px 0;
@@ -1131,7 +1131,7 @@ h1, h2, h3, h4, h5, h6,
 /* MolTol Authentication - Login Page */
 
 .auth-login-section {
-    min-height: calc(100vh - 70px);
+    min-height: calc(100vh - 76px);
     padding: 55px 0;
     background: var(--background);
 }
@@ -1368,10 +1368,6 @@ h1, h2, h3, h4, h5, h6,
     .auth-login-content .auth-title {
         font-size: 25px;
     }
-
-    .auth-login-content .d-flex.justify-content-between {
-        align-items: flex-start !important;
-    }
 }
 
 
@@ -1604,7 +1600,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
     .user-dashboard-tabs .nav-link {
-        margin: 0;
+        margin: 0 0 -1px;
         padding: 13px 18px;
         border: 1px solid transparent;
         border-radius: 7px 7px 0 0;
@@ -1657,6 +1653,7 @@ h1, h2, h3, h4, h5, h6,
 
         .user-dashboard-tabs .nav-link {
             width: 100%;
+            margin: 0;
             text-align: left;
             border: 1px solid var(--border);
             border-radius: 7px;
@@ -1807,4 +1804,621 @@ h1, h2, h3, h4, h5, h6,
             flex: 1 1 calc(100% - 55px);
             align-self: center;
         }
+}
+
+/* MolTol Admin Navbar */
+
+.admin-navbar {
+    min-height: 76px;
+    padding: 10px 0;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 16px rgba(23, 63, 43, 0.055);
+    z-index: 1030;
+}
+
+    .admin-navbar > .container {
+        gap: 20px;
+    }
+
+.admin-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary) !important;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.4px;
+}
+
+.admin-brand-badge {
+    padding: 5px 8px;
+    border: 1px solid #C9D9C1;
+    border-radius: 5px;
+    background: var(--light-green);
+    color: var(--primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.admin-navbar-links {
+    align-items: center;
+    gap: 4px;
+}
+
+    .admin-navbar-links .nav-link {
+        position: relative;
+        margin: 0;
+        padding: 12px 13px;
+        border-radius: 6px;
+        color: #59665A;
+        font-size: 14px;
+        font-weight: 650;
+        transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+        .admin-navbar-links .nav-link:hover,
+        .admin-navbar-links .nav-link:focus {
+            color: var(--primary);
+            background: #F1F4ED;
+        }
+
+        .admin-navbar-links .nav-link.active {
+            color: var(--primary);
+            background: #EAF0E5;
+        }
+
+            .admin-navbar-links .nav-link.active::after {
+                position: absolute;
+                right: 13px;
+                bottom: 4px;
+                left: 13px;
+                height: 2px;
+                border-radius: 2px;
+                background: var(--secondary);
+                content: "";
+            }
+
+.admin-navbar-actions {
+    gap: 12px !important;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.admin-profile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--light-green);
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.admin-profile-name {
+    max-width: 125px;
+    overflow: hidden;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-home-btn,
+.admin-logout-btn {
+    min-height: 41px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.admin-home-btn {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--primary);
+}
+
+    .admin-home-btn:hover {
+        border-color: var(--secondary);
+        background: var(--light-green);
+        color: var(--primary);
+    }
+
+.admin-logout-btn {
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+    .admin-logout-btn:hover {
+        border-color: var(--secondary);
+        background: var(--secondary);
+        color: #FFFFFF;
+    }
+
+.admin-navbar .navbar-toggler {
+    padding: 7px 10px;
+    border-color: var(--border);
+    border-radius: 7px;
+}
+
+    .admin-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(47, 104, 69, 0.12);
+    }
+
+@media (max-width: 1199.98px) {
+    .admin-navbar-links .nav-link {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .admin-profile-name {
+        max-width: 95px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .admin-navbar {
+        padding: 9px 0;
+    }
+
+        .admin-navbar .navbar-collapse {
+            padding: 14px 0 5px;
+        }
+
+    .admin-navbar-links {
+        align-items: stretch;
+        gap: 3px;
+        margin-bottom: 14px;
+    }
+
+        .admin-navbar-links .nav-link {
+            padding: 11px 13px;
+        }
+
+            .admin-navbar-links .nav-link.active::after {
+                display: none;
+            }
+
+    .admin-navbar-actions {
+        flex-wrap: wrap;
+        padding: 14px 0 4px;
+        border-top: 1px solid var(--border);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .admin-navbar-brand {
+        font-size: 26px;
+    }
+
+    .admin-navbar > .container {
+        gap: 12px;
+    }
+
+    .admin-navbar-actions {
+        gap: 10px !important;
+    }
+
+    .admin-profile-name {
+        max-width: 150px;
+    }
+}
+
+/* User Navbar - Profile and Action Buttons */
+
+.user-navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.user-profile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--light-green);
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.user-profile-name {
+    max-width: 150px;
+    overflow: hidden;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-home-btn,
+.user-logout-btn {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 21px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 750;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.user-home-btn {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--primary);
+}
+
+    .user-home-btn:hover,
+    .user-home-btn:focus,
+    .user-home-btn:focus-visible {
+        border-color: var(--secondary);
+        background: var(--light-green);
+        color: var(--primary);
+    }
+
+.user-logout-btn {
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+    .user-logout-btn:hover {
+        background: var(--secondary);
+        border-color: var(--secondary);
+        color: #FFFFFF;
+    }
+
+@media (max-width: 575.98px) {
+    .user-profile-name {
+        max-width: 150px;
+    }
+
+    .user-home-btn,
+    .user-logout-btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+
+/* MolTol Public Navbar - Professional Hover and Active States */
+
+.public-navbar {
+    min-height: 76px;
+    padding: 10px 0;
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 16px rgba(23, 63, 43, 0.055);
+    z-index: 1030;
+}
+
+    .public-navbar > .container {
+        gap: 20px;
+    }
+
+    .public-navbar .navbar-brand {
+        padding: 5px 0;
+        font-size: 29px;
+        letter-spacing: -1.4px;
+    }
+
+    .public-navbar .navbar-nav {
+        align-items: center;
+        gap: 5px;
+    }
+
+        .public-navbar .navbar-nav .nav-link {
+            position: relative;
+            margin: 0;
+            padding: 12px 14px;
+            border-radius: 6px;
+            color: #59665A;
+            font-size: 14px;
+            font-weight: 650;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+            .public-navbar .navbar-nav .nav-link:hover,
+            .public-navbar .navbar-nav .nav-link:focus-visible {
+                color: var(--primary);
+                background: #F1F4ED;
+            }
+
+            .public-navbar .navbar-nav .nav-link.active {
+                color: var(--primary);
+                background: var(--light-green);
+            }
+
+                .public-navbar .navbar-nav .nav-link.active::after {
+                    position: absolute;
+                    right: 14px;
+                    bottom: 4px;
+                    left: 14px;
+                    height: 2px;
+                    border-radius: 2px;
+                    background: var(--secondary);
+                    content: "";
+                }
+
+    .public-navbar .public-navbar-actions {
+        align-items: center;
+        gap: 10px !important;
+    }
+
+    .public-navbar .btn-outline-custom,
+    .public-navbar .btn-primary-custom {
+        min-height: 43px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .public-navbar .navbar-toggler {
+        padding: 7px 10px;
+        border-color: var(--border);
+        border-radius: 7px;
+    }
+
+        .public-navbar .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(47, 104, 69, 0.12);
+        }
+
+@media (max-width: 991.98px) {
+    .public-navbar {
+        padding: 9px 0;
+    }
+
+        .public-navbar .navbar-collapse {
+            padding: 14px 0 5px;
+        }
+
+        .public-navbar .navbar-nav {
+            align-items: stretch;
+            gap: 3px;
+            margin-bottom: 14px;
+        }
+
+            .public-navbar .navbar-nav .nav-link {
+                padding: 11px 13px;
+            }
+
+                .public-navbar .navbar-nav .nav-link.active::after {
+                    display: none;
+                }
+
+        .public-navbar .public-navbar-actions {
+            flex-wrap: wrap;
+            padding: 12px 0 4px;
+            border-top: 1px solid var(--border);
+        }
+}
+
+@media (max-width: 575.98px) {
+    .public-navbar > .container {
+        gap: 12px;
+    }
+
+    .public-navbar .navbar-brand {
+        font-size: 26px;
+    }
+
+    .public-navbar .public-navbar-actions {
+        gap: 10px !important;
+    }
+}
+
+/* User Navbar - Notification Button (matches Home button) */
+
+.user-navbar-actions .user-notification-btn {
+    --bs-btn-color: var(--primary);
+    --bs-btn-bg: #FFFFFF;
+    --bs-btn-border-color: var(--border);
+    --bs-btn-hover-color: var(--primary);
+    --bs-btn-hover-bg: var(--light-green);
+    --bs-btn-hover-border-color: var(--secondary);
+    --bs-btn-active-color: var(--primary);
+    --bs-btn-active-bg: var(--light-green);
+    --bs-btn-active-border-color: var(--secondary);
+    --bs-btn-focus-shadow-rgb: 47, 104, 69;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    min-height: 48px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: var(--primary);
+    font-size: 19px;
+    transition: all 0.2s ease;
+}
+
+    .user-navbar-actions .user-notification-btn:hover,
+    .user-navbar-actions .user-notification-btn:focus,
+    .user-navbar-actions .user-notification-btn:focus-visible,
+    .user-navbar-actions .user-notification-btn:active,
+    .user-navbar-actions .user-notification-btn.show,
+    .user-navbar-actions .user-notification-btn[aria-expanded="true"] {
+        border-color: var(--secondary);
+        background: var(--light-green);
+        color: var(--primary);
+    }
+
+    .user-navbar-actions .user-notification-btn:focus-visible {
+        box-shadow: 0 0 0 3px rgba(47, 104, 69, 0.12);
+    }
+
+    .user-navbar-actions .user-notification-btn i {
+        line-height: 1;
+    }
+
+    .user-navbar-actions .user-notification-btn .badge {
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+@media (max-width: 575.98px) {
+    .user-navbar-actions .user-notification-btn {
+        width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* Public Navbar - Login and Sign Up Buttons (match user navbar) */
+
+.public-navbar .public-login-btn,
+.public-navbar .public-signup-btn {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 750;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.public-navbar .public-login-btn {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--primary);
+}
+
+    .public-navbar .public-login-btn:hover,
+    .public-navbar .public-login-btn:focus-visible,
+    .public-navbar .public-login-btn:active {
+        border-color: var(--secondary);
+        background: var(--light-green);
+        color: var(--primary);
+    }
+
+.public-navbar .public-signup-btn {
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+    .public-navbar .public-signup-btn:hover,
+    .public-navbar .public-signup-btn:focus-visible,
+    .public-navbar .public-signup-btn:active {
+        border-color: var(--secondary);
+        background: var(--secondary);
+        color: #FFFFFF;
+    }
+
+    .public-navbar .public-login-btn:focus-visible,
+    .public-navbar .public-signup-btn:focus-visible {
+        box-shadow: 0 0 0 3px rgba(47, 104, 69, 0.12);
+    }
+
+@media (max-width: 575.98px) {
+    .public-navbar .public-login-btn,
+    .public-navbar .public-signup-btn {
+        flex: 1 1 0;
+    }
+}
+
+/* MolTol Auth Navbar (Login, Register and related pages) */
+
+.auth-navbar {
+    min-height: 76px;
+    padding: 10px 0;
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 16px rgba(23, 63, 43, 0.055);
+}
+
+    .auth-navbar > .container {
+        gap: 16px;
+    }
+
+    .auth-navbar .navbar-brand {
+        padding: 5px 0;
+        font-size: 29px;
+        letter-spacing: -1.4px;
+    }
+
+.auth-back-link {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 750;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+    .auth-back-link i {
+        transition: transform 0.2s ease;
+    }
+
+    .auth-back-link:hover,
+    .auth-back-link:focus-visible {
+        border-color: var(--secondary);
+        background: var(--light-green);
+        color: var(--primary);
+    }
+
+        .auth-back-link:hover i,
+        .auth-back-link:focus-visible i {
+            transform: translateX(-3px);
+        }
+
+    .auth-back-link:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(47, 104, 69, 0.12);
+    }
+
+@media (max-width: 575.98px) {
+    .auth-navbar .navbar-brand {
+        font-size: 26px;
+    }
+
+    .auth-back-link {
+        min-height: 40px;
+        padding: 8px 14px;
+        font-size: 13px;
+    }
 }

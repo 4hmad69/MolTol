@@ -1,5 +1,4 @@
-﻿
-<nav class="navbar navbar-expand-lg sticky-top">
+﻿<nav class="navbar navbar-expand-lg sticky-top public-navbar">
     <div class="container">
 
         <a class="navbar-brand" asp-controller="Home" asp-action="Index">
@@ -7,32 +6,49 @@
         </a>
 
         <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="mainNavbar">
 
-            <ul class="navbar-nav mx-auto">
+            <ul class="navbar-nav mx-auto public-navbar-links">
                 <li class="nav-item">
-                    <a class="nav-link active" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="nav-link active"
+                       data-section="top"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        Home
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#categories">Categories</a>
+                    <a class="nav-link" data-section="prices" href="#prices">
+                        Compare Prices
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#prices">Compare Prices</a>
+                    <a class="nav-link" data-section="categories" href="#categories">
+                        Categories
+                    </a>
                 </li>
             </ul>
 
-            <div class="d-flex gap-2">
-                <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-custom">
+            <div class="d-flex gap-2 public-navbar-actions">
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn public-login-btn">
                     Login
                 </a>
 
-                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary-custom">
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn public-signup-btn">
                     Sign Up
                 </a>
             </div>
@@ -40,3 +56,76 @@
         </div>
     </div>
 </nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const navLinks = document.querySelectorAll(".public-navbar-links .nav-link");
+        const homeLink = document.querySelector(".public-navbar-links [data-section='top']");
+        const collapseElement = document.getElementById("mainNavbar");
+
+        // Page order: Compare Prices first, then Categories
+        const sections = ["prices", "categories"]
+            .map(id => ({
+                element: document.getElementById(id),
+                link: document.querySelector(`.public-navbar-links [data-section='${id}']`)
+            }))
+            .filter(section => section.element && section.link);
+
+        function setActive(activeLink) {
+            navLinks.forEach(link => {
+                const isActive = link === activeLink;
+                link.classList.toggle("active", isActive);
+
+                if (isActive) {
+                    link.setAttribute("aria-current", "true");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            });
+        }
+
+        function updateActiveLink() {
+            if (sections.length === 0) {
+                return;
+            }
+
+            let current = homeLink;
+
+            sections.forEach(section => {
+                if (section.element.getBoundingClientRect().top <= 120) {
+                    current = section.link;
+                }
+            });
+
+            setActive(current);
+        }
+
+        let waiting = false;
+
+        window.addEventListener("scroll", function () {
+            if (waiting) {
+                return;
+            }
+
+            waiting = true;
+
+            requestAnimationFrame(function () {
+                updateActiveLink();
+                waiting = false;
+            });
+        }, { passive: true });
+
+        updateActiveLink();
+
+        navLinks.forEach(link => {
+            link.addEventListener("click", function () {
+                this.blur();
+
+                if (collapseElement && window.bootstrap &&
+                    collapseElement.classList.contains("show")) {
+                    bootstrap.Collapse.getOrCreateInstance(collapseElement).hide();
+                }
+            });
+        });
+    });
+</script>

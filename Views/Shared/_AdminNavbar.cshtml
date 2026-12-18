@@ -2,28 +2,27 @@
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 
-<nav class="navbar navbar-expand-lg sticky-top">
-
+<nav class="navbar navbar-expand-lg sticky-top admin-navbar">
     <div class="container">
 
-        <a class="navbar-brand" asp-controller="Admin" asp-action="Index">
+        <a class="navbar-brand admin-navbar-brand" asp-controller="Admin" asp-action="Index">
             MolTol<span class="brand-dot">.</span>
-            <span class="badge bg-primary ms-1" style="font-size: 10px;">
-                ADMIN
-            </span>
+            <span class="admin-brand-badge">ADMIN</span>
         </a>
 
         <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#adminNavbar">
+                data-bs-toggle="collapse" data-bs-target="#adminNavbar"
+                aria-controls="adminNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="adminNavbar">
 
-            <ul class="navbar-nav mx-auto">
+            <ul class="navbar-nav mx-auto admin-navbar-links">
 
                 <li class="nav-item">
-                    <a class="nav-link @(currentAction == "Index" ? "active" : "")"
+                    <a class="nav-link admin-dashboard-link @(currentAction == "Index" ? "active" : "")"
                        asp-controller="Admin" asp-action="Index">
                         Dashboard
                     </a>
@@ -58,7 +57,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link @(currentAction == "Index" ? "" : "")"
+                    <a class="nav-link admin-reports-link"
                        asp-controller="Admin"
                        asp-action="Index"
                        asp-fragment="reports-table">
@@ -68,30 +67,73 @@
 
             </ul>
 
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3 admin-navbar-actions">
 
-                <span class="fw-semibold text-primary">
-                    <i class="bi bi-shield-lock me-1"></i>
-                    @(User.FindFirst("FullName")?.Value ?? User.Identity?.Name)
-                </span>
+                <div class="admin-profile">
+                    <span class="admin-profile-icon">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </span>
+                    <span class="admin-profile-name">
+                        @(User.FindFirst("FullName")?.Value ?? User.Identity?.Name)
+                    </span>
+                </div>
 
                 <a asp-controller="Home" asp-action="Index"
-                   class="btn btn-outline-custom">
+                   class="admin-home-btn">
+                    <i class="bi bi-house-door me-1"></i>
                     Home
                 </a>
 
                 <form asp-area="Identity" asp-page="/Account/Logout"
                       asp-route-returnUrl="/"
                       method="post">
-                    <button type="submit" class="btn btn-primary-custom">
+                    <button type="submit" class="admin-logout-btn">
                         Logout
+                        <i class="bi bi-box-arrow-right ms-1"></i>
                     </button>
                 </form>
 
             </div>
 
         </div>
-
     </div>
-
 </nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const dashboardLink = document.querySelector(".admin-dashboard-link");
+        const reportsLink = document.querySelector(".admin-reports-link");
+        const navbarCollapse = document.getElementById("adminNavbar");
+
+        function updateActiveLink() {
+            if (window.location.hash === "#reports-table") {
+                dashboardLink?.classList.remove("active");
+                reportsLink?.classList.add("active");
+            } else {
+                reportsLink?.classList.remove("active");
+
+                if (window.location.pathname.toLowerCase().endsWith("/admin") ||
+                    window.location.pathname.toLowerCase().endsWith("/admin/index")) {
+                    dashboardLink?.classList.add("active");
+                }
+            }
+        }
+
+        updateActiveLink();
+        window.addEventListener("hashchange", updateActiveLink);
+
+        document.querySelectorAll("#adminNavbar .nav-link").forEach(link => {
+            link.addEventListener("click", function () {
+                if (this !== reportsLink) {
+                    reportsLink?.classList.remove("active");
+                }
+
+                const collapse = bootstrap.Collapse.getInstance(navbarCollapse);
+
+                if (collapse && window.innerWidth < 992) {
+                    collapse.hide();
+                }
+            });
+        });
+    });
+</script>
